@@ -1,5 +1,6 @@
 // Source exposure: mixed (pinned image and cited community names).
 // 0xefd6e0 BSParticleShaderGeometry::Functionefd6e0
+// 0x26d310 BSParticleShaderGeometry::~BSParticleShaderGeometry
 // Code origin: original deleting destructor emitted from the measured allocation size.
 // BSParticleShaderGeometry: GUESS(low)
 // Class spelling follows the qualified Address Library names.

@@ -7,6 +7,7 @@
 #include "Ownerefd6b0.h"
 
 // Emit the virtual deleting destructor with the class constructor.
+// The constructor is not a compared function and no retail address is claimed for it.
 Ownerefd6b0::Ownerefd6b0() = default;
 
 // Body from the pinned image listing; names are stand-ins.
