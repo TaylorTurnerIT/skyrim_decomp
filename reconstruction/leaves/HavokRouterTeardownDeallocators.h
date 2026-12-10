@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (the pinned image listing and RTTI; CrashLogger PDB boundaries and names; CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing and RTTI; CrashLogger PDB boundaries and names; CommonLibSSE-NG declarations; meh321 Address Library names).
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Code origin: original custom-allocator deleting-destructor template.
 // HavokRouterTeardownDeallocators, Delete_ method prefix, Layout suffix and member offsets names: GUESS(low) STANDIN; each layout is a partial view, original ownership unknown
@@ -15,11 +15,11 @@
 // BasicArrayImplementation_uint8_vftable, ArrayOfTuplesImplementation_vftable: EXE_RTTI
 // HkpSingleShapeContainerLayout: EXE_RTTI STANDIN
 // hkpSingleShapeContainer::childShape, hkbProjectData::stringData, hkMoppBvTreeShapeBase::code, hkpAction::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); used for the same offsets of the Layout views
-// hkReferencedObject, hkReferencedObject_RemoveReference: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkStringPtr_Destroy: GUESS(medium); the community layout of hkpAction types the member it runs on as hkStringPtr
-// hkbBindable_Destroy, hkpSampledHeightFieldShape_Destroy: GUESS(low); owner class from community address names
+// hkbBindable_Destroy: GUESS(low); owner class from CrashLogger and meh321 placeholder names
+// hkpSampledHeightFieldShape_Destroy: GUESS(low); owner class from a placeholder name in meh321/AddressLibraryDatabase@0379cb6, used with permission
 // HkDataRefCountedLayout: GUESS(low) STANDIN
-// RemoveReferenceIfSet, ReleaseReference, ReleaseArray, FreeTeardownObject, Destroy: GUESS(low)
+// StoreTable, unk90, RemoveReferenceIfSet, ReleaseReference, ReleaseArray, FreeTeardownObject, Destroy: GUESS(low)
 // hkMemoryAllocator::BlockFree: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the third allocator slot and its arguments, which HavokRouterArrayDeallocatorsBlockHeap stands in for
 // Adapted bodies: none
 #pragma once
@@ -29,20 +29,19 @@
 #include "HavokRouterArrayDeallocators.h"
 #include "bshavok/hkArray.h"
 #include "bshavok/hkRefPtr.h"
-
-class hkReferencedObject;
+#include "bshavok/hkReferencedObject_aa26b0.h"
+#include "bshavok/hkStringPtr_aa7850.h"
 
 // Windows API import: DeleteCriticalSection (KERNEL32).
 extern "C" void (*const DeleteCriticalSectionSlot17c8248)(void* criticalSection);
-extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* object);
-extern "C" void hkStringPtr_Destroy(const char** string);
-extern "C" void MemberDestroyTargetb5c710(void* member);
+extern "C" void hkStringPtr_Destroy(hkStringPtr* string);
+extern "C" void CleanupTargetb5c710(void* member);
 extern "C" void hkbBindable_Destroy(void* object);
 extern "C" void hkpSampledHeightFieldShape_Destroy(void* object);
-extern "C" void ObjectCleanupTargetc480e0(void* object);
+extern "C" void CleanupTargetc480e0(void* object);
 extern "C" void ObjectCleanupTargetc62960(void* object);
 extern "C" void ObjectCleanupTargetc62ae0(void* object);
-extern "C" void ObjectCleanupTargetca1fb0(void* object);
+extern "C" void CleanupTargetca1fb0(void* object);
 extern "C" unsigned char hkpShapeContainer_vftable[];
 extern "C" unsigned char hkpSingleShapeContainer_vftable[];
 extern "C" unsigned char hkMoppBvTreeShapeBase_vftable[];
@@ -72,12 +71,18 @@ struct HkDataRefCountedLayout
     }
 };
 
+// guess: stores a primary table, as the inlined destructor of an intermediate class does.
+inline void StoreTable(hkReferencedObject* object, void* table)
+{
+    *reinterpret_cast<void**>(object) = table;
+}
+
 // guess: drops the reference, if any. The pointer keeps its value.
 inline void RemoveReferenceIfSet(hkReferencedObject* object)
 {
     if (object != nullptr)
     {
-        hkReferencedObject_RemoveReference(object);
+        object->RemoveReference();
     }
 }
 
@@ -148,84 +153,70 @@ struct HkpSingleShapeContainerLayout
 };
 
 // guess: partial layout of hkReferencedObjectLock.
-struct hkReferencedObjectLockLayout
+struct hkReferencedObjectLockLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x1e];
+    unsigned char unk10[0x18];
     unsigned char criticalSection28[0x28];
 };
 static_assert(sizeof(hkReferencedObjectLockLayout) == 80, "hkReferencedObjectLockLayout size");
 
 // guess: partial layout of hkbNodeInternalStateInfo.
-struct hkbNodeInternalStateInfoLayout
+struct hkbNodeInternalStateInfoLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x56];
-    const char* string60;
+    unsigned char unk10[0x50];
+    hkStringPtr string60;
     hkRefPtr<hkReferencedObject> reference68;
     unsigned char unk70[0x8];
 };
 static_assert(sizeof(hkbNodeInternalStateInfoLayout) == 120, "hkbNodeInternalStateInfoLayout size");
 
 // guess: partial layout of hkbBlenderGeneratorChild.
-struct hkbBlenderGeneratorChildLayout
+struct hkbBlenderGeneratorChildLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x2e];
+    unsigned char unk10[0x28];
     hkRefPtr<hkReferencedObject> reference38;
     unsigned char unk40[0x10];
 };
 static_assert(sizeof(hkbBlenderGeneratorChildLayout) == 80, "hkbBlenderGeneratorChildLayout size");
 
 // guess: partial layout of hkbEvaluateHandleModifier.
-struct hkbEvaluateHandleModifierLayout
+struct hkbEvaluateHandleModifierLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x2e];
-    const char* string38;
+    unsigned char unk10[0x28];
+    hkStringPtr string38;
     unsigned char unk40[0x10];
     hkRefPtr<hkReferencedObject> reference50;
     unsigned char unk58[0x38];
-    void* table90;
+    hkBaseObject unk90;
     unsigned char unk98[0x58];
 };
 static_assert(sizeof(hkbEvaluateHandleModifierLayout) == 240, "hkbEvaluateHandleModifierLayout size");
 
 // guess: partial layout of hkbGetHandleOnBoneModifier.
-struct hkbGetHandleOnBoneModifierLayout
+struct hkbGetHandleOnBoneModifierLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x2e];
-    const char* string38;
+    unsigned char unk10[0x28];
+    hkStringPtr string38;
     unsigned char unk40[0x10];
     hkRefPtr<hkReferencedObject> reference50;
-    const char* string58;
+    hkStringPtr string58;
     unsigned char unk60[0x8];
 };
 static_assert(sizeof(hkbGetHandleOnBoneModifierLayout) == 104, "hkbGetHandleOnBoneModifierLayout size");
 
 // guess: partial layout of hkbMirroredSkeletonInfo.
-struct hkbMirroredSkeletonInfoLayout
+struct hkbMirroredSkeletonInfoLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x16];
+    unsigned char unk10[0x10];
     hkArray<std::int16_t> array20;
 };
 static_assert(sizeof(hkbMirroredSkeletonInfoLayout) == 48, "hkbMirroredSkeletonInfoLayout size");
 
 // guess: partial layout of hkbPoweredRagdollControlsModifier.
-struct hkbPoweredRagdollControlsModifierLayout
+struct hkbPoweredRagdollControlsModifierLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x2e];
-    const char* string38;
+    unsigned char unk10[0x28];
+    hkStringPtr string38;
     unsigned char unk40[0x30];
     hkRefPtr<hkReferencedObject> reference70;
     unsigned char unk78[0x8];
@@ -235,120 +226,98 @@ struct hkbPoweredRagdollControlsModifierLayout
 static_assert(sizeof(hkbPoweredRagdollControlsModifierLayout) == 144, "hkbPoweredRagdollControlsModifierLayout size");
 
 // guess: partial layout of hkbRegisteredGenerator.
-struct hkbRegisteredGeneratorLayout
+struct hkbRegisteredGeneratorLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x26];
+    unsigned char unk10[0x20];
     hkRefPtr<hkReferencedObject> reference30;
     unsigned char unk38[0x28];
 };
 static_assert(sizeof(hkbRegisteredGeneratorLayout) == 96, "hkbRegisteredGeneratorLayout size");
 
 // guess: partial layout of hkbProjectData.
-struct hkbProjectDataLayout
+struct hkbProjectDataLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x16];
+    unsigned char unk10[0x10];
     hkRefPtr<hkReferencedObject> stringData;
     unsigned char unk28[0x8];
 };
 static_assert(sizeof(hkbProjectDataLayout) == 48, "hkbProjectDataLayout size");
 
 // guess: partial layout of hkMoppBvTreeShapeBase.
-struct hkMoppBvTreeShapeBaseLayout
+struct hkMoppBvTreeShapeBaseLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x1e];
+    unsigned char unk10[0x18];
     hkReferencedObject* code;
     unsigned char unk30[0x20];
 };
 static_assert(sizeof(hkMoppBvTreeShapeBaseLayout) == 80, "hkMoppBvTreeShapeBaseLayout size");
 
 // guess: partial layout of hkpConvexTransformShape.
-struct hkpConvexTransformShapeLayout
+struct hkpConvexTransformShapeLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x1e];
+    unsigned char unk10[0x18];
     HkpSingleShapeContainerLayout container;
     unsigned char unk38[0x48];
 };
 static_assert(sizeof(hkpConvexTransformShapeLayout) == 128, "hkpConvexTransformShapeLayout size");
 
 // guess: partial layout of hkpConvexTranslateShape.
-struct hkpConvexTranslateShapeLayout
+struct hkpConvexTranslateShapeLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x1e];
+    unsigned char unk10[0x18];
     HkpSingleShapeContainerLayout container;
     unsigned char unk38[0x18];
 };
 static_assert(sizeof(hkpConvexTranslateShapeLayout) == 80, "hkpConvexTranslateShapeLayout size");
 
 // guess: partial layout of hkpTransformShape.
-struct hkpTransformShapeLayout
+struct hkpTransformShapeLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x16];
+    unsigned char unk10[0x10];
     HkpSingleShapeContainerLayout container;
     unsigned char unk30[0x60];
 };
 static_assert(sizeof(hkpTransformShapeLayout) == 144, "hkpTransformShapeLayout size");
 
 // guess: partial layout of hkpCompressedSampledHeightFieldShape.
-struct hkpCompressedSampledHeightFieldShapeLayout
+struct hkpCompressedSampledHeightFieldShapeLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x66];
+    unsigned char unk10[0x60];
     hkArray<std::int16_t> array70;
     unsigned char unk80[0x10];
 };
 static_assert(sizeof(hkpCompressedSampledHeightFieldShapeLayout) == 144, "hkpCompressedSampledHeightFieldShapeLayout size");
 
 // guess: partial layout of hkpTriSampledHeightFieldBvTreeShape.
-struct hkpTriSampledHeightFieldBvTreeShapeLayout
+struct hkpTriSampledHeightFieldBvTreeShapeLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x1e];
+    unsigned char unk10[0x18];
     HkpSingleShapeContainerLayout container;
     unsigned char unk38[0x18];
 };
 static_assert(sizeof(hkpTriSampledHeightFieldBvTreeShapeLayout) == 80, "hkpTriSampledHeightFieldBvTreeShapeLayout size");
 
 // guess: partial layout of hkpAction.
-struct hkpActionLayout
+struct hkpActionLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x1e];
-    const char* name;
+    unsigned char unk10[0x18];
+    hkStringPtr name;
 };
 static_assert(sizeof(hkpActionLayout) == 48, "hkpActionLayout size");
 
 // guess: partial layout of hkpConstraintChainInstanceAction.
-struct hkpConstraintChainInstanceActionLayout
+struct hkpConstraintChainInstanceActionLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x1e];
-    const char* name;
+    unsigned char unk10[0x18];
+    hkStringPtr name;
     unsigned char unk30[0x8];
 };
 static_assert(sizeof(hkpConstraintChainInstanceActionLayout) == 56, "hkpConstraintChainInstanceActionLayout size");
 
 // guess: partial layout of hkpCollisionCallbackUtil.
-struct hkpCollisionCallbackUtilLayout
+struct hkpCollisionCallbackUtilLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x16];
+    unsigned char unk10[0x10];
     void* table20;
     void* member28;
     unsigned char unk30[0x48];
@@ -356,11 +325,8 @@ struct hkpCollisionCallbackUtilLayout
 static_assert(sizeof(hkpCollisionCallbackUtilLayout) == 120, "hkpCollisionCallbackUtilLayout size");
 
 // guess: partial layout of hkpDisplayBindingData::RigidBody.
-struct hkpDisplayBindingData_RigidBodyLayout
+struct hkpDisplayBindingData_RigidBodyLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x6];
     hkRefPtr<hkReferencedObject> reference10;
     hkRefPtr<hkReferencedObject> reference18;
     unsigned char unk20[0x40];
@@ -368,12 +334,10 @@ struct hkpDisplayBindingData_RigidBodyLayout
 static_assert(sizeof(hkpDisplayBindingData_RigidBodyLayout) == 96, "hkpDisplayBindingData_RigidBodyLayout size");
 
 // guess: partial layout of BSCyclicBlendTransitionGenerator.
-struct BSCyclicBlendTransitionGeneratorLayout
+struct BSCyclicBlendTransitionGeneratorLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x2e];
-    const char* string38;
+    unsigned char unk10[0x28];
+    hkStringPtr string38;
     unsigned char unk40[0x20];
     hkRefPtr<hkReferencedObject> reference60;
     unsigned char unk68[0x8];
@@ -383,12 +347,10 @@ struct BSCyclicBlendTransitionGeneratorLayout
 static_assert(sizeof(BSCyclicBlendTransitionGeneratorLayout) == 176, "BSCyclicBlendTransitionGeneratorLayout size");
 
 // guess: partial layout of BSEventEveryNEventsModifier.
-struct BSEventEveryNEventsModifierLayout
+struct BSEventEveryNEventsModifierLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x2e];
-    const char* string38;
+    unsigned char unk10[0x28];
+    hkStringPtr string38;
     unsigned char unk40[0x18];
     hkRefPtr<hkReferencedObject> reference58;
     unsigned char unk60[0x8];
@@ -398,61 +360,48 @@ struct BSEventEveryNEventsModifierLayout
 static_assert(sizeof(BSEventEveryNEventsModifierLayout) == 128, "BSEventEveryNEventsModifierLayout size");
 
 // guess: partial layout of hkaBoneAttachment.
-struct hkaBoneAttachmentLayout
+struct hkaBoneAttachmentLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x6];
-    const char* string10;
+    hkStringPtr string10;
     unsigned char unk18[0x48];
     hkRefPtr<hkReferencedObject> reference60;
-    const char* string68;
+    hkStringPtr string68;
     unsigned char unk70[0x10];
 };
 static_assert(sizeof(hkaBoneAttachmentLayout) == 128, "hkaBoneAttachmentLayout size");
 
 // guess: partial layout of hkxMesh::UserChannelInfo.
-struct hkxMesh_UserChannelInfoLayout
+struct hkxMesh_UserChannelInfoLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x16];
-    const char* string20;
-    const char* string28;
+    unsigned char unk10[0x10];
+    hkStringPtr string20;
+    hkStringPtr string28;
 };
 static_assert(sizeof(hkxMesh_UserChannelInfoLayout) == 48, "hkxMesh_UserChannelInfoLayout size");
 
 // guess: partial layout of hkxMaterialEffect.
-struct hkxMaterialEffectLayout
+struct hkxMaterialEffectLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x6];
-    const char* string10;
+    hkStringPtr string10;
     unsigned char unk18[0x8];
     hkArray<std::uint8_t> array20;
 };
 static_assert(sizeof(hkxMaterialEffectLayout) == 48, "hkxMaterialEffectLayout size");
 
 // guess: partial layout of hkxSparselyAnimatedEnum.
-struct hkxSparselyAnimatedEnumLayout
+struct hkxSparselyAnimatedEnumLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x26];
+    unsigned char unk10[0x20];
     hkRefPtr<hkReferencedObject> reference30;
 };
 static_assert(sizeof(hkxSparselyAnimatedEnumLayout) == 56, "hkxSparselyAnimatedEnumLayout size");
 
 // guess: partial layout of hkxTextureFile.
-struct hkxTextureFileLayout
+struct hkxTextureFileLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x6];
-    const char* string10;
-    const char* string18;
-    const char* string20;
+    hkStringPtr string10;
+    hkStringPtr string18;
+    hkStringPtr string20;
 };
 static_assert(sizeof(hkxTextureFileLayout) == 40, "hkxTextureFileLayout size");
 
@@ -515,76 +464,62 @@ struct hkDataObjectDictLayout
 static_assert(sizeof(hkDataObjectDictLayout) == 40, "hkDataObjectDictLayout size");
 
 // guess: partial layout of hkpSymmetricAgentLinearCast<hkpMultiRayConvexAgent>.
-struct hkpSymmetricAgentLinearCast_hkpMultiRayConvexAgentLayout
+struct hkpSymmetricAgentLinearCast_hkpMultiRayConvexAgentLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0xe];
+    unsigned char unk10[0x8];
     hkArray<std::int16_t> array18;
     unsigned char unk28[0x8];
 };
 static_assert(sizeof(hkpSymmetricAgentLinearCast_hkpMultiRayConvexAgentLayout) == 48, "hkpSymmetricAgentLinearCast_hkpMultiRayConvexAgentLayout size");
 
 // guess: partial layout of hkpMultiRayConvexAgent.
-struct hkpMultiRayConvexAgentLayout
+struct hkpMultiRayConvexAgentLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0xe];
+    unsigned char unk10[0x8];
     hkArray<std::int16_t> array18;
     unsigned char unk28[0x8];
 };
 static_assert(sizeof(hkpMultiRayConvexAgentLayout) == 48, "hkpMultiRayConvexAgentLayout size");
 
 // guess: partial layout of hkbBehaviorEventsInfo.
-struct hkbBehaviorEventsInfoLayout
+struct hkbBehaviorEventsInfoLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0xe];
+    unsigned char unk10[0x8];
     hkArray<std::int16_t> array18;
     unsigned char unk28[0x8];
 };
 static_assert(sizeof(hkbBehaviorEventsInfoLayout) == 48, "hkbBehaviorEventsInfoLayout size");
 
 // guess: partial layout of hkbSetNodePropertyCommand.
-struct hkbSetNodePropertyCommandLayout
+struct hkbSetNodePropertyCommandLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0xe];
-    const char* string18;
-    const char* string20;
+    unsigned char unk10[0x8];
+    hkStringPtr string18;
+    hkStringPtr string20;
     unsigned char unk28[0x8];
 };
 static_assert(sizeof(hkbSetNodePropertyCommandLayout) == 48, "hkbSetNodePropertyCommandLayout size");
 
 // guess: partial layout of hkpSymmetricAgent<hkpHeightFieldAgent>.
-struct hkpSymmetricAgent_hkpHeightFieldAgentLayout
+struct hkpSymmetricAgent_hkpHeightFieldAgentLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0xe];
+    unsigned char unk10[0x8];
     hkArray<std::int16_t> array18;
 };
 static_assert(sizeof(hkpSymmetricAgent_hkpHeightFieldAgentLayout) == 40, "hkpSymmetricAgent_hkpHeightFieldAgentLayout size");
 
 // guess: partial layout of hkpSymmetricAgentLinearCast<hkpHeightFieldAgent>.
-struct hkpSymmetricAgentLinearCast_hkpHeightFieldAgentLayout
+struct hkpSymmetricAgentLinearCast_hkpHeightFieldAgentLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0xe];
+    unsigned char unk10[0x8];
     hkArray<std::int16_t> array18;
 };
 static_assert(sizeof(hkpSymmetricAgentLinearCast_hkpHeightFieldAgentLayout) == 40, "hkpSymmetricAgentLinearCast_hkpHeightFieldAgentLayout size");
 
 // guess: partial layout of hkpHeightFieldAgent.
-struct hkpHeightFieldAgentLayout
+struct hkpHeightFieldAgentLayout : hkReferencedObject
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0xe];
+    unsigned char unk10[0x8];
     hkArray<std::int16_t> array18;
 };
 static_assert(sizeof(hkpHeightFieldAgentLayout) == 40, "hkpHeightFieldAgentLayout size");

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and RTTI; CrashLogger PDB boundaries and names; CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing and RTTI; CrashLogger PDB boundaries and names; CommonLibSSE-NG declarations; meh321 Address Library names).
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Code origin: original custom-allocator deleting-destructor template.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -85,21 +85,22 @@
 
 // guess: where a body stores two tables for one offset, the first belongs to the derived
 // destructor and the second to the base destructor that is inlined after it.
+// The explicit hkBaseObject destructor call is that base store for the hkReferencedObject classes.
 
-// guess: scalar deleting destructor of hkReferencedObjectLock; deletes the critical section at +0x28, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of hkReferencedObjectLock; deletes the critical section at +0x28, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkReferencedObjectLock(hkReferencedObjectLockLayout* object, unsigned int flags)
 {
     DeleteCriticalSectionSlot17c8248(object->criticalSection28);
-    object->table = TableTarget1820b98;
+    object->hkBaseObject::~hkBaseObject();
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkbNodeInternalStateInfo; releases the reference at +0x68, destroys the string at +0x60, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of hkbNodeInternalStateInfo; releases the reference at +0x68, destroys the string at +0x60, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkbNodeInternalStateInfo(hkbNodeInternalStateInfoLayout* object, unsigned int flags)
 {
     ReleaseReference(object->reference68);
     hkStringPtr_Destroy(&object->string60);
-    object->table = TableTarget1820b98;
+    object->hkBaseObject::~hkBaseObject();
     return FreeTeardownObject(object, flags);
 }
 
@@ -111,10 +112,10 @@ void* HavokRouterTeardownDeallocators::Delete_hkbBlenderGeneratorChild(hkbBlende
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkbEvaluateHandleModifier; stores the table at +0x90, releases the reference at +0x50, destroys the string at +0x38, runs a cleanup on the whole object, then frees the object if asked.
+// guess: scalar deleting destructor of hkbEvaluateHandleModifier; destroys the member at +0x90, releases the reference at +0x50, destroys the string at +0x38, runs a cleanup on the whole object, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkbEvaluateHandleModifier(hkbEvaluateHandleModifierLayout* object, unsigned int flags)
 {
-    object->table90 = TableTarget1820b98;
+    object->unk90.hkBaseObject::~hkBaseObject();
     ReleaseReference(object->reference50);
     hkStringPtr_Destroy(&object->string38);
     hkbBindable_Destroy(object);
@@ -131,11 +132,11 @@ void* HavokRouterTeardownDeallocators::Delete_hkbGetHandleOnBoneModifier(hkbGetH
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkbMirroredSkeletonInfo; releases the array at +0x20, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of hkbMirroredSkeletonInfo; releases the array at +0x20, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkbMirroredSkeletonInfo(hkbMirroredSkeletonInfoLayout* object, unsigned int flags)
 {
     ReleaseArray(object->array20, &ContainerAllocator20bce08);
-    object->table = TableTarget1820b98;
+    object->hkBaseObject::~hkBaseObject();
     return FreeTeardownObject(object, flags);
 }
 
@@ -157,45 +158,45 @@ void* HavokRouterTeardownDeallocators::Delete_hkbRegisteredGenerator(hkbRegister
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkbProjectData; releases the reference at +0x20, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of hkbProjectData; releases the reference at +0x20, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkbProjectData(hkbProjectDataLayout* object, unsigned int flags)
 {
     ReleaseReference(object->stringData);
-    object->table = TableTarget1820b98;
+    object->hkBaseObject::~hkBaseObject();
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkMoppBvTreeShapeBase; stores a class table, drops the reference at +0x28, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of hkMoppBvTreeShapeBase; stores a class table, drops the reference at +0x28, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkMoppBvTreeShapeBase(hkMoppBvTreeShapeBaseLayout* object, unsigned int flags)
 {
-    object->table = hkMoppBvTreeShapeBase_vftable;
+    StoreTable(object, hkMoppBvTreeShapeBase_vftable);
     // NOTE: original drops this reference with no null check and leaves the pointer set.
-    hkReferencedObject_RemoveReference(object->code);
-    object->table = TableTarget1820b98;
+    object->code->RemoveReference();
+    object->hkBaseObject::~hkBaseObject();
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkpConvexTransformShape; destroys the shape container at +0x28, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of hkpConvexTransformShape; destroys the shape container at +0x28, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkpConvexTransformShape(hkpConvexTransformShapeLayout* object, unsigned int flags)
 {
     object->container.Destroy();
-    object->table = TableTarget1820b98;
+    object->hkBaseObject::~hkBaseObject();
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkpConvexTranslateShape; destroys the shape container at +0x28, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of hkpConvexTranslateShape; destroys the shape container at +0x28, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkpConvexTranslateShape(hkpConvexTranslateShapeLayout* object, unsigned int flags)
 {
     object->container.Destroy();
-    object->table = TableTarget1820b98;
+    object->hkBaseObject::~hkBaseObject();
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkpTransformShape; destroys the shape container at +0x20, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of hkpTransformShape; destroys the shape container at +0x20, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkpTransformShape(hkpTransformShapeLayout* object, unsigned int flags)
 {
     object->container.Destroy();
-    object->table = TableTarget1820b98;
+    object->hkBaseObject::~hkBaseObject();
     return FreeTeardownObject(object, flags);
 }
 
@@ -207,47 +208,47 @@ void* HavokRouterTeardownDeallocators::Delete_hkpCompressedSampledHeightFieldSha
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkpTriSampledHeightFieldBvTreeShape; destroys the shape container at +0x28, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of hkpTriSampledHeightFieldBvTreeShape; destroys the shape container at +0x28, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkpTriSampledHeightFieldBvTreeShape(hkpTriSampledHeightFieldBvTreeShapeLayout* object, unsigned int flags)
 {
     object->container.Destroy();
-    object->table = TableTarget1820b98;
+    object->hkBaseObject::~hkBaseObject();
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkpAction; stores a class table, destroys the string at +0x28, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of hkpAction; stores a class table, destroys the string at +0x28, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkpAction(hkpActionLayout* object, unsigned int flags)
 {
-    object->table = hkpAction_vftable;
+    StoreTable(object, hkpAction_vftable);
     hkStringPtr_Destroy(&object->name);
-    object->table = TableTarget1820b98;
+    object->hkBaseObject::~hkBaseObject();
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkpConstraintChainInstanceAction; stores a class table, destroys the string at +0x28, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of hkpConstraintChainInstanceAction; stores a class table, destroys the string at +0x28, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkpConstraintChainInstanceAction(hkpConstraintChainInstanceActionLayout* object, unsigned int flags)
 {
-    object->table = hkpAction_vftable;
+    StoreTable(object, hkpAction_vftable);
     hkStringPtr_Destroy(&object->name);
-    object->table = TableTarget1820b98;
+    object->hkBaseObject::~hkBaseObject();
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkpCollisionCallbackUtil; destroys the member at +0x28, stores the table at +0x20, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of hkpCollisionCallbackUtil; destroys the member at +0x28, stores the table at +0x20, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkpCollisionCallbackUtil(hkpCollisionCallbackUtilLayout* object, unsigned int flags)
 {
-    MemberDestroyTargetb5c710(&object->member28);
+    CleanupTargetb5c710(&object->member28);
     object->table20 = hkpConstraintListener_vftable;
-    object->table = TableTarget1820b98;
+    object->hkBaseObject::~hkBaseObject();
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkpDisplayBindingData::RigidBody; releases the reference at +0x18, releases the reference at +0x10, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of hkpDisplayBindingData::RigidBody; releases the reference at +0x18, releases the reference at +0x10, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkpDisplayBindingData_RigidBody(hkpDisplayBindingData_RigidBodyLayout* object, unsigned int flags)
 {
     ReleaseReference(object->reference18);
     ReleaseReference(object->reference10);
-    object->table = TableTarget1820b98;
+    object->hkBaseObject::~hkBaseObject();
     return FreeTeardownObject(object, flags);
 }
 
@@ -271,13 +272,13 @@ void* HavokRouterTeardownDeallocators::Delete_BSEventEveryNEventsModifier(BSEven
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkaBoneAttachment; destroys the string at +0x68, releases the reference at +0x60, destroys the string at +0x10, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of hkaBoneAttachment; destroys the string at +0x68, releases the reference at +0x60, destroys the string at +0x10, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkaBoneAttachment(hkaBoneAttachmentLayout* object, unsigned int flags)
 {
     hkStringPtr_Destroy(&object->string68);
     ReleaseReference(object->reference60);
     hkStringPtr_Destroy(&object->string10);
-    object->table = TableTarget1820b98;
+    object->hkBaseObject::~hkBaseObject();
     return FreeTeardownObject(object, flags);
 }
 
@@ -286,16 +287,16 @@ void* HavokRouterTeardownDeallocators::Delete_hkxMesh_UserChannelInfo(hkxMesh_Us
 {
     hkStringPtr_Destroy(&object->string28);
     hkStringPtr_Destroy(&object->string20);
-    ObjectCleanupTargetca1fb0(object);
+    CleanupTargetca1fb0(object);
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkxMaterialEffect; releases the array at +0x20, destroys the string at +0x10, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of hkxMaterialEffect; releases the array at +0x20, destroys the string at +0x10, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkxMaterialEffect(hkxMaterialEffectLayout* object, unsigned int flags)
 {
     ReleaseArray(object->array20, &ContainerAllocator20bce08);
     hkStringPtr_Destroy(&object->string10);
-    object->table = TableTarget1820b98;
+    object->hkBaseObject::~hkBaseObject();
     return FreeTeardownObject(object, flags);
 }
 
@@ -303,21 +304,21 @@ void* HavokRouterTeardownDeallocators::Delete_hkxMaterialEffect(hkxMaterialEffec
 void* HavokRouterTeardownDeallocators::Delete_hkxSparselyAnimatedEnum(hkxSparselyAnimatedEnumLayout* object, unsigned int flags)
 {
     ReleaseReference(object->reference30);
-    ObjectCleanupTargetc480e0(object);
+    CleanupTargetc480e0(object);
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkxTextureFile; destroys the string at +0x20, destroys the string at +0x18, destroys the string at +0x10, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of hkxTextureFile; destroys the string at +0x20, destroys the string at +0x18, destroys the string at +0x10, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkxTextureFile(hkxTextureFileLayout* object, unsigned int flags)
 {
     hkStringPtr_Destroy(&object->string20);
     hkStringPtr_Destroy(&object->string18);
     hkStringPtr_Destroy(&object->string10);
-    object->table = TableTarget1820b98;
+    object->hkBaseObject::~hkBaseObject();
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of BasicArrayImplementation<unsigned char, 1>; stores a class table, releases the array at +0x10 through the object's allocator, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of BasicArrayImplementation<unsigned char, 1>; stores a class table, releases the array at +0x10 through the object's allocator, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_BasicArrayImplementation_uint8(BasicArrayImplementation_uint8Layout* object, unsigned int flags)
 {
     object->table = BasicArrayImplementation_uint8_vftable;
@@ -326,7 +327,7 @@ void* HavokRouterTeardownDeallocators::Delete_BasicArrayImplementation_uint8(Bas
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of ArrayOfTuplesImplementation; stores a class table, drops the reference at +0x10, drops the reference at +0x20, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of ArrayOfTuplesImplementation; stores a class table, drops the reference at +0x10, drops the reference at +0x20, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_ArrayOfTuplesImplementation(ArrayOfTuplesImplementationLayout* object, unsigned int flags)
 {
     object->table = ArrayOfTuplesImplementation_vftable;
@@ -336,7 +337,7 @@ void* HavokRouterTeardownDeallocators::Delete_ArrayOfTuplesImplementation(ArrayO
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of ByteArrayImplementation; stores a class table, releases the array at +0x10 through the object's allocator, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of ByteArrayImplementation; stores a class table, releases the array at +0x10 through the object's allocator, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_ByteArrayImplementation(ByteArrayImplementationLayout* object, unsigned int flags)
 {
     object->table = BasicArrayImplementation_uint8_vftable;
@@ -345,7 +346,7 @@ void* HavokRouterTeardownDeallocators::Delete_ByteArrayImplementation(ByteArrayI
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkDataClassDict; stores a class table, runs a cleanup on the whole object, releases the reference at +0x28, releases the reference at +0x18, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of hkDataClassDict; stores a class table, runs a cleanup on the whole object, releases the reference at +0x28, releases the reference at +0x18, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkDataClassDict(hkDataClassDictLayout* object, unsigned int flags)
 {
     object->table = hkDataClassDict_vftable;
@@ -356,7 +357,7 @@ void* HavokRouterTeardownDeallocators::Delete_hkDataClassDict(hkDataClassDictLay
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkDataObjectDict; stores a class table, runs a cleanup on the whole object, releases the reference at +0x10, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of hkDataObjectDict; stores a class table, runs a cleanup on the whole object, releases the reference at +0x10, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkDataObjectDict(hkDataObjectDictLayout* object, unsigned int flags)
 {
     object->table = hkDataObjectDict_vftable;
@@ -366,62 +367,62 @@ void* HavokRouterTeardownDeallocators::Delete_hkDataObjectDict(hkDataObjectDictL
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkpSymmetricAgentLinearCast<hkpMultiRayConvexAgent>; releases the array at +0x18, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of hkpSymmetricAgentLinearCast<hkpMultiRayConvexAgent>; releases the array at +0x18, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkpSymmetricAgentLinearCast_hkpMultiRayConvexAgent(hkpSymmetricAgentLinearCast_hkpMultiRayConvexAgentLayout* object, unsigned int flags)
 {
     ReleaseArray(object->array18, &ContainerAllocator20bce08);
-    object->table = TableTarget1820b98;
+    object->hkBaseObject::~hkBaseObject();
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkpMultiRayConvexAgent; releases the array at +0x18, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of hkpMultiRayConvexAgent; releases the array at +0x18, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkpMultiRayConvexAgent(hkpMultiRayConvexAgentLayout* object, unsigned int flags)
 {
     ReleaseArray(object->array18, &ContainerAllocator20bce08);
-    object->table = TableTarget1820b98;
+    object->hkBaseObject::~hkBaseObject();
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkbBehaviorEventsInfo; releases the array at +0x18, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of hkbBehaviorEventsInfo; releases the array at +0x18, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkbBehaviorEventsInfo(hkbBehaviorEventsInfoLayout* object, unsigned int flags)
 {
     ReleaseArray(object->array18, &ContainerAllocator20bce08);
-    object->table = TableTarget1820b98;
+    object->hkBaseObject::~hkBaseObject();
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkbSetNodePropertyCommand; destroys the string at +0x20, destroys the string at +0x18, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of hkbSetNodePropertyCommand; destroys the string at +0x20, destroys the string at +0x18, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkbSetNodePropertyCommand(hkbSetNodePropertyCommandLayout* object, unsigned int flags)
 {
     hkStringPtr_Destroy(&object->string20);
     hkStringPtr_Destroy(&object->string18);
-    object->table = TableTarget1820b98;
+    object->hkBaseObject::~hkBaseObject();
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkpSymmetricAgent<hkpHeightFieldAgent>; stores a class table, releases the array at +0x18, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of hkpSymmetricAgent<hkpHeightFieldAgent>; stores a class table, releases the array at +0x18, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkpSymmetricAgent_hkpHeightFieldAgent(hkpSymmetricAgent_hkpHeightFieldAgentLayout* object, unsigned int flags)
 {
-    object->table = hkpHeightFieldAgent_vftable;
+    StoreTable(object, hkpHeightFieldAgent_vftable);
     ReleaseArray(object->array18, &ContainerAllocator20bce08);
-    object->table = TableTarget1820b98;
+    object->hkBaseObject::~hkBaseObject();
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkpSymmetricAgentLinearCast<hkpHeightFieldAgent>; stores a class table, releases the array at +0x18, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of hkpSymmetricAgentLinearCast<hkpHeightFieldAgent>; stores a class table, releases the array at +0x18, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkpSymmetricAgentLinearCast_hkpHeightFieldAgent(hkpSymmetricAgentLinearCast_hkpHeightFieldAgentLayout* object, unsigned int flags)
 {
-    object->table = hkpHeightFieldAgent_vftable;
+    StoreTable(object, hkpHeightFieldAgent_vftable);
     ReleaseArray(object->array18, &ContainerAllocator20bce08);
-    object->table = TableTarget1820b98;
+    object->hkBaseObject::~hkBaseObject();
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkpHeightFieldAgent; stores a class table, releases the array at +0x18, stores a class table, then frees the object if asked.
+// guess: scalar deleting destructor of hkpHeightFieldAgent; stores a class table, releases the array at +0x18, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkpHeightFieldAgent(hkpHeightFieldAgentLayout* object, unsigned int flags)
 {
-    object->table = hkpHeightFieldAgent_vftable;
+    StoreTable(object, hkpHeightFieldAgent_vftable);
     ReleaseArray(object->array18, &ContainerAllocator20bce08);
-    object->table = TableTarget1820b98;
+    object->hkBaseObject::~hkBaseObject();
     return FreeTeardownObject(object, flags);
 }
