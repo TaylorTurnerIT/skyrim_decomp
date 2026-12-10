@@ -59,7 +59,7 @@ counts exclude those and unreported claims. One KiB is
 | Other models | 8,762 |
 | Contributors (human / unstated) | 4,289 |
 | Scripts and tools | 1,440,901 |
-| Not reported | 2,108,066 |
+| Not reported | 2,115,869 |
 <!-- /model-trend-totals -->
 
 Regenerate from tracked first-parent history in a full checkout with

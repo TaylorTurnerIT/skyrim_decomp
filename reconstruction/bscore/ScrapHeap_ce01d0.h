@@ -1,7 +1,8 @@
 // Source exposure: mixed (CrashLogger layouts; pinned-image observations).
 // Code origin: original reconstruction from pinned-image observations.
 // SPDX-License-Identifier: CC0-1.0
-// ScrapHeap, IMemoryStore, ScrapHeap::baseAddress: CRASHLOGGER_PDB(59818@2026.10.24)
+// ScrapHeap, IMemoryStore, ScrapHeap::baseAddress, ScrapHeap::Deallocate: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_memory: GUESS(low)
 // VirtualFree: OBSERVED; Windows API declaration
 #pragma once
 
@@ -21,6 +22,8 @@ class ScrapHeap : public IMemoryStore
 public:
     ScrapHeap();
     ~ScrapHeap() override;
+
+    void Deallocate(void* a_memory);
 
     std::uint8_t unk08[0x40];
     void* baseAddress;

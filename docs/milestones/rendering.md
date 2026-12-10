@@ -145,16 +145,16 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 13 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 12 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| A: Foundation | 443 | 248 | 56.0% | 3 | 34 | 158 | 0 | 59358 |
+| A: Foundation | 454 | 267 | 58.8% | 3 | 33 | 151 | 0 | 56676 |
 | B: Shaders and materials | 481 | 280 | 58.2% | 0 | 36 | 165 | 0 | 87938 |
 | C: Batching, passes, camera, culling | 356 | 296 | 83.1% | 0 | 10 | 50 | 0 | 36502 |
 | D: Image space, sky, water system | 797 | 731 | 91.7% | 0 | 9 | 57 | 0 | 55787 |
 | E: Shadows | 133 | 107 | 80.5% | 0 | 0 | 26 | 0 | 42578 |
-| **Total A-E** | 2210 | 1662 | 75.2% | 3 | 89 | 456 | 0 | 282163 |
+| **Total A-E** | 2221 | 1681 | 75.7% | 3 | 88 | 449 | 0 | 279481 |
 | Adjacent, not assigned | 1134 | 722 | 63.7% | 20 | 65 | 327 | 0 | 151574 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
@@ -169,7 +169,7 @@ Scope: BSGraphics state, render targets, buffers, textures and resources, render
 | A2 Render targets, buffers and depth-stencil | 9 | 5 | 0 | 2 | 2 | 0 | absent from the ready queue (2) | bsshader |
 | A3 Shader manager, shader resources and textures | 69 | 51 | 0 | 3 | 15 | 0 | absent from the ready queue (14) | bsshader |
 | A4 Lights | 79 | 38 | 1 | 11 | 29 | 0 | absent from the ready queue (29) | gamebryo |
-| A5 Render geometry (shapes, skin instances) | 217 | 130 | 2 | 7 | 78 | 0 | absent from the ready queue (77) | gamebryo |
+| A5 Render geometry (shapes, skin instances) | 228 | 149 | 2 | 6 | 71 | 0 | absent from the ready queue (70) | gamebryo |
 
 <details><summary>Classes of workstream A with unmatched functions</summary>
 
@@ -201,16 +201,16 @@ Scope: BSGraphics state, render targets, buffers, textures and resources, render
 | NiGeometry | A5 | 29 | 21 | 0 | 0 | 8 | 0 | 48 |
 | BSGeometry | A5 | 27 | 19 | 0 | 0 | 8 | 0 | 52 |
 | BSDynamicTriShape | A5 | 24 | 12 | 0 | 0 | 12 | 0 | 24 |
-| NiSkinPartition | A5 | 20 | 13 | 0 | 1 | 6 | 0 | 0 |
-| NiSkinInstance | A5 | 19 | 11 | 2 | 0 | 6 | 0 | 31 |
+| NiSkinInstance | A5 | 24 | 18 | 2 | 0 | 4 | 0 | 31 |
+| NiSkinPartition | A5 | 23 | 21 | 0 | 0 | 2 | 0 | 0 |
 | BSTriShape | A5 | 18 | 9 | 0 | 2 | 7 | 0 | 13 |
 | BSLODTriShape | A5 | 14 | 9 | 0 | 1 | 4 | 0 | 0 |
 | NiGeometryData | A5 | 13 | 7 | 0 | 1 | 5 | 0 | 84 |
 | BSSubIndexTriShape | A5 | 12 | 7 | 0 | 0 | 5 | 0 | 21 |
 | BSMeshLODTriShape | A5 | 11 | 8 | 0 | 0 | 3 | 0 | 0 |
 | BSMultiIndexTriShape | A5 | 10 | 8 | 0 | 0 | 2 | 0 | 23 |
+| NiSkinData | A5 | 10 | 6 | 0 | 0 | 4 | 0 | 0 |
 | BSLODMultiIndexTriShape | A5 | 7 | 4 | 0 | 0 | 3 | 0 | 0 |
-| NiSkinData | A5 | 7 | 2 | 0 | 0 | 5 | 0 | 0 |
 | NiAdditionalGeometryData | A5 | 6 | 0 | 0 | 2 | 4 | 0 | 0 |
 
 </details>

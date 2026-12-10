@@ -3,7 +3,8 @@
 // Class spelling follows the qualified Address Library names.
 // Functionefd6b0, Ownerefd6b0: GUESS(low) STANDIN
 #pragma once
-#include "BSParticleShaderGeometry.h"
+#include "../bscore/BSSpinLock.h"
+#include <cstdint>
 
 class Ownerefd6b0
 {
@@ -13,9 +14,9 @@ public:
     void* Functionefd6b0();
 
 private:
-    std::uint8_t padding08[0x158];  // 08
+    std::uint8_t unk08[0x158];      // 08
     void* value160;                 // 160
     BSSpinLock spinLock;            // 168
-    std::uint8_t padding16C[0x14];  // 16C
+    std::uint8_t unk170[0x10];      // 170
 };
 static_assert(sizeof(Ownerefd6b0) == 0x180, "measured allocation size");

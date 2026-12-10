@@ -1,7 +1,8 @@
-// Source exposure: mixed. Drafted by claude-sonnet-5-5 from local instruction listings of the
+// Source exposure: mixed. Written from local instruction listings of the
 // pinned image, with names from CharmedBaryon/CommonLibSSE-NG b93280e (MIT) and the shape of SaveGame read from momusdigital/fnv_decomp@91e1b6e8 src/bgsencounterzone.cpp:302 (names and order of the two guarded writes only; no layout taken).
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/bgsencounterzone.cpp:302
-// 0x1e60b0 SetFormFlag, 0x207b5f8 the level scale float, 0x15a743c the global sized operator delete.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Other references: SetFormFlag at 0x1e60b0, the level scale float at 0x207b5f8, the global sized operator delete at 0x15a743c.
 // Bodies adapted from community sources are listed above; tools/check_origin.py reports none other above its threshold at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and fnv_decomp 91e1b6e8.
 // 0x28f5e0 BGSEncounterZone::InitializeData
 // 0x28fcb0 BGSEncounterZone::Revert
@@ -13,7 +14,6 @@
 #include "BGSEncounterZone.h"
 
 #include <cstring>
-#include <typeinfo>
 
 // TestBit: GUESS(low); a flag-word bit test by bit index, taking the word by value.
 inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
