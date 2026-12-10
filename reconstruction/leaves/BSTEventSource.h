@@ -3,18 +3,17 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTEventSource, SendEvent, sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSEventNotifyControl, kContinue, kStop: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSSpinLock, OwningThread, uiLockCount, Unlock, BSAutoLock, pLock: SYMBOLS(fo4-pdb)
+// BSAutoLock, pLock: SYMBOLS(fo4-pdb)
 // BSTArrayHeapAllocator, QBuffer, pBuffer, iAllocSize, BSTArrayBase, QSize, QEmpty, iSize: SYMBOLS(fo4-pdb)
 // BSTArray, operator[], MoveItems, RemoveFast, Add, Clear, BSTArrayIterator, BSMIN: SYMBOLS(fo4-pdb)
 // ArrayEqualFunctor, Find, arArray, arValue, aiStartIndex, arFunctor, isize, iretIndex: SYMBOLS(fo4-pdb)
 // begin, end: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // event_source_send, pCurrent: GUESS(low) STANDIN
-// Adapted bodies: BSTArray::begin and BSTArray::end follow include/RE/B/BSTArray.h in CommonLibSSE-NG@b93280e (MIT). None other.
+// Adapted bodies: BSTArray::begin and BSTArray::end follow include/RE/B/BSTArray.h in CommonLibSSE-NG@b93280e (MIT). None other. The next line records a resemblance that the origin check requires; it is not reuse.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00600000_o2.cpp:40497 resembles BSMIN (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
-#include <intrin.h>
-
+#include "../bscore/BSSpinLock.h"
 #include "../declarations/BSTEventSink.h"
 
 enum class BSEventNotifyControl : int {
@@ -24,35 +23,13 @@ enum class BSEventNotifyControl : int {
 
 namespace event_source_send {
 
-extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-
-class BSSpinLock {
-public:
-    // Releases one level of the recursive lock when the calling thread owns it.
-    void Unlock() {
-        _mm_lfence();  // read the owner after earlier loads complete
-        if (OwningThread == GetCurrentThreadId()) {
-            if (uiLockCount == 1) {
-                OwningThread = 0;
-                _mm_mfence();  // publish the cleared owner before the count drops
-                // atomically release the last recursive hold
-                _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&uiLockCount), 0, 1);
-            } else {
-                // atomically release one nested hold
-                _InterlockedDecrement(reinterpret_cast<volatile long*>(&uiLockCount));
-            }
-        }
-    }
-
-    unsigned int OwningThread;
-    unsigned int uiLockCount;
-};
-
 // Holds a lock for the lifetime of the object.
 template <class T>
 class BSAutoLock {
 public:
-    // noexcept: taking a spin lock only spins and yields, so it cannot throw; EventSourceAddInl_01 declares its acquire the same way.
+    // noexcept: the exception data of the compared callers needs a constructor that cannot throw, and taking a spin lock
+    // only spins and yields. The accepted units EventSourceAddInl_01 and EventSourceSendInl_01 declare their lock acquire
+    // noexcept for the same reason. The spelling is a guess: the original can be noexcept, throw() or __declspec(nothrow).
     explicit BSAutoLock(T& arLock) noexcept;
     ~BSAutoLock() {
         if (pLock) {
@@ -67,6 +44,7 @@ inline unsigned int BSMIN(unsigned int a, unsigned int b) {
     return a < b ? a : b;
 }
 
+// The array types below are local to this header: no shared header declares the members that SendEvent uses.
 class BSTArrayHeapAllocator {
 public:
     void* QBuffer() { return pBuffer; }
@@ -162,7 +140,7 @@ public:
     event_source_send::BSTArray<BSTEventSink<Event>*> sinks;
     event_source_send::BSTArray<BSTEventSink<Event>*> pendingRegisters;
     event_source_send::BSTArray<BSTEventSink<Event>*> pendingUnregisters;
-    event_source_send::BSSpinLock lock;
+    BSSpinLock lock;
     bool notifying;
 };
 static_assert(sizeof(BSTEventSource<void>) == 0x58, "event source size");

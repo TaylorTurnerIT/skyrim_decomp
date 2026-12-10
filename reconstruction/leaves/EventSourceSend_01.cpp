@@ -2,15 +2,15 @@
 // Code origin: original reconstruction; dispatch steps follow the project unit EventSourceSendInl_01; names follow BSTEventSource.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTEventSource, BSTEventSource::SendEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTEventSource::SendEvent: CRASHLOGGER_PDB(59818@2026.10.24); lists 0x2413e0, 0x241860, 0x2fabd0 as instantiations
+// BSTEventSource::SendEvent: CRASHLOGGER_PDB(59818@2026.10.24); lists 0x2413e0, 0x241860, 0x2fabd0 as instantiations and names their event types
 // BSTEventSource::SendEvent: SYMBOLS(fo4-pdb); lists each instantiation of this template method (there named Notify) as its own function
 // CI hash: 0x1d6b10 ?SendEvent@?$BSTEventSource@UEvent_1d6b10@@@@QEAAXPEBUEvent_1d6b10@@@Z
 // CI hash: 0x1da520 ?SendEvent@?$BSTEventSource@UEvent_1da520@@@@QEAAXPEBUEvent_1da520@@@Z
 // CI hash: 0x1eef20 ?SendEvent@?$BSTEventSource@UEvent_1eef20@@@@QEAAXPEBUEvent_1eef20@@@Z
 // CI hash: 0x2411a0 ?SendEvent@?$BSTEventSource@UEvent_2411a0@@@@QEAAXPEBUEvent_2411a0@@@Z
-// CI hash: 0x2413e0 ?SendEvent@?$BSTEventSource@UEvent_2413e0@@@@QEAAXPEBUEvent_2413e0@@@Z
+// CI hash: 0x2413e0 ?SendEvent@?$BSTEventSource@UTESContainerChangedEvent@@@@QEAAXPEBUTESContainerChangedEvent@@@Z
 // CI hash: 0x241620 ?SendEvent@?$BSTEventSource@UEvent_241620@@@@QEAAXPEBUEvent_241620@@@Z
-// CI hash: 0x241860 ?SendEvent@?$BSTEventSource@UEvent_241860@@@@QEAAXPEBUEvent_241860@@@Z
+// CI hash: 0x241860 ?SendEvent@?$BSTEventSource@UTESUniqueIDChangeEvent@@@@QEAAXPEBUTESUniqueIDChangeEvent@@@Z
 // CI hash: 0x24aa30 ?SendEvent@?$BSTEventSource@UEvent_24aa30@@@@QEAAXPEBUEvent_24aa30@@@Z
 // CI hash: 0x280990 ?SendEvent@?$BSTEventSource@UEvent_280990@@@@QEAAXPEBUEvent_280990@@@Z
 // CI hash: 0x285ab0 ?SendEvent@?$BSTEventSource@UEvent_285ab0@@@@QEAAXPEBUEvent_285ab0@@@Z
@@ -18,7 +18,7 @@
 // CI hash: 0x29d060 ?SendEvent@?$BSTEventSource@UEvent_29d060@@@@QEAAXPEBUEvent_29d060@@@Z
 // CI hash: 0x2fa750 ?SendEvent@?$BSTEventSource@UEvent_2fa750@@@@QEAAXPEBUEvent_2fa750@@@Z
 // CI hash: 0x2fa990 ?SendEvent@?$BSTEventSource@UEvent_2fa990@@@@QEAAXPEBUEvent_2fa990@@@Z
-// CI hash: 0x2fabd0 ?SendEvent@?$BSTEventSource@UEvent_2fabd0@@@@QEAAXPEBUEvent_2fabd0@@@Z
+// CI hash: 0x2fabd0 ?SendEvent@?$BSTEventSource@UTESActorLocationChangeEvent@@@@QEAAXPEBUTESActorLocationChangeEvent@@@Z
 // CI hash: 0x2fae10 ?SendEvent@?$BSTEventSource@UEvent_2fae10@@@@QEAAXPEBUEvent_2fae10@@@Z
 // CI hash: 0x2fb050 ?SendEvent@?$BSTEventSource@UEvent_2fb050@@@@QEAAXPEBUEvent_2fb050@@@Z
 // CI hash: 0x2fb290 ?SendEvent@?$BSTEventSource@UEvent_2fb290@@@@QEAAXPEBUEvent_2fb290@@@Z
@@ -62,9 +62,9 @@
 // 0x1da520 BSTEventSource<Event_1da520>::SendEvent
 // 0x1eef20 BSTEventSource<Event_1eef20>::SendEvent
 // 0x2411a0 BSTEventSource<Event_2411a0>::SendEvent
-// 0x2413e0 BSTEventSource<Event_2413e0>::SendEvent
+// 0x2413e0 BSTEventSource<TESContainerChangedEvent>::SendEvent
 // 0x241620 BSTEventSource<Event_241620>::SendEvent
-// 0x241860 BSTEventSource<Event_241860>::SendEvent
+// 0x241860 BSTEventSource<TESUniqueIDChangeEvent>::SendEvent
 // 0x24aa30 BSTEventSource<Event_24aa30>::SendEvent
 // 0x280990 BSTEventSource<Event_280990>::SendEvent
 // 0x285ab0 BSTEventSource<Event_285ab0>::SendEvent
@@ -72,7 +72,7 @@
 // 0x29d060 BSTEventSource<Event_29d060>::SendEvent
 // 0x2fa750 BSTEventSource<Event_2fa750>::SendEvent
 // 0x2fa990 BSTEventSource<Event_2fa990>::SendEvent
-// 0x2fabd0 BSTEventSource<Event_2fabd0>::SendEvent
+// 0x2fabd0 BSTEventSource<TESActorLocationChangeEvent>::SendEvent
 // 0x2fae10 BSTEventSource<Event_2fae10>::SendEvent
 // 0x2fb050 BSTEventSource<Event_2fb050>::SendEvent
 // 0x2fb290 BSTEventSource<Event_2fb290>::SendEvent
@@ -120,9 +120,9 @@ template void BSTEventSource<Event_1d6b10>::SendEvent(const Event_1d6b10*);
 template void BSTEventSource<Event_1da520>::SendEvent(const Event_1da520*);
 template void BSTEventSource<Event_1eef20>::SendEvent(const Event_1eef20*);
 template void BSTEventSource<Event_2411a0>::SendEvent(const Event_2411a0*);
-template void BSTEventSource<Event_2413e0>::SendEvent(const Event_2413e0*);
+template void BSTEventSource<TESContainerChangedEvent>::SendEvent(const TESContainerChangedEvent*);
 template void BSTEventSource<Event_241620>::SendEvent(const Event_241620*);
-template void BSTEventSource<Event_241860>::SendEvent(const Event_241860*);
+template void BSTEventSource<TESUniqueIDChangeEvent>::SendEvent(const TESUniqueIDChangeEvent*);
 template void BSTEventSource<Event_24aa30>::SendEvent(const Event_24aa30*);
 template void BSTEventSource<Event_280990>::SendEvent(const Event_280990*);
 template void BSTEventSource<Event_285ab0>::SendEvent(const Event_285ab0*);
@@ -130,7 +130,7 @@ template void BSTEventSource<Event_28e820>::SendEvent(const Event_28e820*);
 template void BSTEventSource<Event_29d060>::SendEvent(const Event_29d060*);
 template void BSTEventSource<Event_2fa750>::SendEvent(const Event_2fa750*);
 template void BSTEventSource<Event_2fa990>::SendEvent(const Event_2fa990*);
-template void BSTEventSource<Event_2fabd0>::SendEvent(const Event_2fabd0*);
+template void BSTEventSource<TESActorLocationChangeEvent>::SendEvent(const TESActorLocationChangeEvent*);
 template void BSTEventSource<Event_2fae10>::SendEvent(const Event_2fae10*);
 template void BSTEventSource<Event_2fb050>::SendEvent(const Event_2fb050*);
 template void BSTEventSource<Event_2fb290>::SendEvent(const Event_2fb290*);

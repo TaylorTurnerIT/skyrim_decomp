@@ -2,7 +2,7 @@
 // Code origin: original reconstruction; dispatch steps follow the project unit EventSourceSendInl_01; names follow BSTEventSource.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTEventSource, BSTEventSource::SendEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTEventSource::SendEvent: CRASHLOGGER_PDB(59818@2026.10.24); lists 0x6db0e0 as instantiations
+// BSTEventSource::SendEvent: CRASHLOGGER_PDB(59818@2026.10.24); lists 0x6db0e0 as an instantiation and names its event type
 // BSTEventSource::SendEvent: SYMBOLS(fo4-pdb); lists each instantiation of this template method (there named Notify) as its own function
 // CI hash: 0x6c0230 ?SendEvent@?$BSTEventSource@UEvent_6c0230@@@@QEAAXPEBUEvent_6c0230@@@Z
 // CI hash: 0x6c0470 ?SendEvent@?$BSTEventSource@UEvent_6c0470@@@@QEAAXPEBUEvent_6c0470@@@Z
@@ -12,7 +12,7 @@
 // CI hash: 0x6d10f0 ?SendEvent@?$BSTEventSource@UEvent_6d10f0@@@@QEAAXPEBUEvent_6d10f0@@@Z
 // CI hash: 0x6d1330 ?SendEvent@?$BSTEventSource@UEvent_6d1330@@@@QEAAXPEBUEvent_6d1330@@@Z
 // CI hash: 0x6daea0 ?SendEvent@?$BSTEventSource@UEvent_6daea0@@@@QEAAXPEBUEvent_6daea0@@@Z
-// CI hash: 0x6db0e0 ?SendEvent@?$BSTEventSource@UEvent_6db0e0@@@@QEAAXPEBUEvent_6db0e0@@@Z
+// CI hash: 0x6db0e0 ?SendEvent@?$BSTEventSource@UEvent@SpellsLearned@@@@QEAAXPEBUEvent@SpellsLearned@@@Z
 // CI hash: 0x6db320 ?SendEvent@?$BSTEventSource@UEvent_6db320@@@@QEAAXPEBUEvent_6db320@@@Z
 // CI hash: 0x71e7c0 ?SendEvent@?$BSTEventSource@UEvent_71e7c0@@@@QEAAXPEBUEvent_71e7c0@@@Z
 // CI hash: 0x73b380 ?SendEvent@?$BSTEventSource@UEvent_73b380@@@@QEAAXPEBUEvent_73b380@@@Z
@@ -65,7 +65,7 @@
 // 0x6d10f0 BSTEventSource<Event_6d10f0>::SendEvent
 // 0x6d1330 BSTEventSource<Event_6d1330>::SendEvent
 // 0x6daea0 BSTEventSource<Event_6daea0>::SendEvent
-// 0x6db0e0 BSTEventSource<Event_6db0e0>::SendEvent
+// 0x6db0e0 BSTEventSource<SpellsLearned::Event>::SendEvent
 // 0x6db320 BSTEventSource<Event_6db320>::SendEvent
 // 0x71e7c0 BSTEventSource<Event_71e7c0>::SendEvent
 // 0x73b380 BSTEventSource<Event_73b380>::SendEvent
@@ -122,7 +122,7 @@ template void BSTEventSource<Event_6d0eb0>::SendEvent(const Event_6d0eb0*);
 template void BSTEventSource<Event_6d10f0>::SendEvent(const Event_6d10f0*);
 template void BSTEventSource<Event_6d1330>::SendEvent(const Event_6d1330*);
 template void BSTEventSource<Event_6daea0>::SendEvent(const Event_6daea0*);
-template void BSTEventSource<Event_6db0e0>::SendEvent(const Event_6db0e0*);
+template void BSTEventSource<SpellsLearned::Event>::SendEvent(const SpellsLearned::Event*);
 template void BSTEventSource<Event_6db320>::SendEvent(const Event_6db320*);
 template void BSTEventSource<Event_71e7c0>::SendEvent(const Event_71e7c0*);
 template void BSTEventSource<Event_73b380>::SendEvent(const Event_73b380*);
