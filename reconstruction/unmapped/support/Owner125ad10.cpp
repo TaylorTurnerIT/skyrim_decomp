@@ -6,5 +6,5 @@
 // Adapted bodies: none
 #include "Owner125ad10.h"
 
-// Destroys the two owning members, last declared first.
+// Destroys the two members, last declared first. guess: each member owns what it points to.
 Owner125ad10::~Owner125ad10() = default;

@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; sibling symbol-file names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SetInitialized: SYMBOLS(tesv-2013-map)
+// SetInitialized: SYMBOLS(tesv-2013-map) STANDIN; a free function in place of the TESForm member
 // TESForm, TESForm::formFlags, kInitialized: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_form, a_set: GUESS(low)
 #pragma once
