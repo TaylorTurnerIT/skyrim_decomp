@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8f6810",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Hand-inlined reference release with no NiPointer destructor: 109 of 118, frame 0x20 as the target.",
+        "Same body with the pointer released after the guard: 109 of 118, unchanged shape.",
+        "Early return instead of a nested conditional: 76 of 118, too short.",
+        "NiPointer given its real destructor so the cookie appears: 120 of 118, frame and cookie now match.",
+        "Call arguments reordered so the byte is read before the pointer: unchanged.",
+        "Force flag passed as the second parameter: the zero register lands in r8 instead of r8d.",
+        "Byte widened to unsigned int before the call: same ordering as before."
+      ],
+      "still_differs": "The frame, the unwind cookie, both calls and the release all match. Only the placement of the constant-zero register differs: the target zeroes r8 after loading the byte, the candidate zeroes it before.",
+      "suspected_cause": "Argument evaluation order for a mixed pointer, byte and bool call. MSVC evaluates right to left here, so the constant's register is set before the byte is loaded; the target shows the opposite order.",
+      "model": "DeepSeek V4.1 Flash 1017",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

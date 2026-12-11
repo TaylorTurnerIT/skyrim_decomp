@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xee0680",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Declared, then omitted, the second stream parameter the decorated name carries: home slot unchanged.",
+        "Held the receiver and the stream in locals before the first call: slot unchanged.",
+        "Moved the property handoff into a helper: the helper's prologue moved the slot again.",
+        "A reference-counted smart-pointer local for the fetched property: added an unwind cookie and two saves.",
+        "Wrote the increment through the intrinsic increaser: the fused lock-and-increment shape appeared.",
+        "Put the owner behind a base class and called through the base name: body matched to the end, slot still differs.",
+        "Swapped the store and the release inside the change branch: the stream lost its register.",
+        "Folded the comparison so the previous pointer is cleared first: became a conditional move, much shorter.",
+        "Held the previous pointer across the branch in a local: shifted the stream out of its register.",
+        "Assigned the previous pointer twice, before and after the store: changed the branch layout.",
+        "Inlined the setters instead of calling handoff helpers: same shape, longer prologue.",
+        "Varied whether the fetch result is compared with the old pointer first or second: no slot change."
+      ],
+      "still_differs": "The body from the second instruction to the final call is byte-identical: the two nested calls, the guarded refcount increments, both branches to the shared tail and the virtual call at vtable offset 0x148. The target saves the non-volatile register to the higher incoming home slot; the candidate saves it to the lower one, which also shifts the two tail offsets.",
+      "suspected_cause": "The home slot is decided by how many stack arguments the prologue has to spill, so it follows from the declared parameter lists of this function and its nested callees, not from the body. The second stream parameter the symbol carries is unused by the body, and adding it changed nothing, so the spill must come from a callee declared with more parameters than my stand-ins.",
+      "model": "DeepSeek V4.1 Flash 1017",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

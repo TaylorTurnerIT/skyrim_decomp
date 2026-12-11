@@ -9,6 +9,7 @@
 // ConditionFormType: GUESS(low); stand-in holder for NG FormType::ActorCharacter, missing from the shared TESForm.h.
 // TESObjectREFR::AsActor: GUESS(low); existing tree helper.
 // ActorCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kHasSpokenFlag: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); TESForm record flag, include/RE/T/TESForm.h.
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::unk20: GUESS(low)
 // Actor::unkA0: GUESS(low)

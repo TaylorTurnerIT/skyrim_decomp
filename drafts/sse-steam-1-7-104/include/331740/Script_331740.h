@@ -17,7 +17,7 @@
 // BGSListForm::forms: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESContainer, InventoryChanges: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetContainer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::GetInventoryChanges: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission) OBSERVED; same binding at 0x22b2c0 as the shared FormType declaration. This callback does not supply a separate form type.
+// TESObjectREFR::GetInventoryChanges: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission) OBSERVED; same address 0x22b2c0 as the GetInventoryChanges declaration with a form-type parameter in the shared reference-class header; this callback passes no such argument.
 // InventoryChanges::GetItemCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::unk20: GUESS(low)
 #pragma once

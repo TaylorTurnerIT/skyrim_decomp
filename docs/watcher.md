@@ -36,6 +36,28 @@ Keep one maintainer assignee per PR so the bot can verify ownership before it wr
 Use `release --mine` to hand over all open PR claims for your verified login. GitHub records
 the unassignment on each PR timeline.
 
+## Token use of the reviews
+
+The bot appends one JSON line per model call to `.local/pr-bot/usage.jsonl` under its `--root`
+checkout (`usage.jsonl` in the `--work` directory if you set one). A line holds the end time,
+reviewer (`codex` or `claude`), model, effort, PR, head, chunk, wall seconds, `ok`, the token
+counts, and `cost_usd` where the CLI gives a list-price figure. It holds no prompt or review text.
+`input_tokens` includes cached input, `total_tokens` is input plus output, and reasoning is part
+of output. A call whose usage cannot be read has null counts and a `reason`; the review goes on.
+A call that timed out is logged the same way, so its tokens are missing from the sums.
+
+The bot log has one `usage:` line per call. The 10-minute `poll:` report line ends with the model
+tokens of that window and since this bot process started; a restart resets the second figure.
+
+```sh
+python3 tools/pr_bot_usage.py --since 24h --root <the bot's checkout>
+```
+
+This reads the log only. It prints calls, tokens and tokens per hour by reviewer and model.
+`--since` takes `m`, `h` or `d`; without it the whole log is summed. `--root` defaults to
+`SR_BOT_ROOT`, then to the checkout the script is in. When the log is younger than the period,
+the hourly rate uses the age of the log, so a rate from a few minutes of data means little.
+
 ## Each tick (about every 30 minutes)
 
 1. Open outside PRs: their checks, the pr-bot sticky comment and labels.

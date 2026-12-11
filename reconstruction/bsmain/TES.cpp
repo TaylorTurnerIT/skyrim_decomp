@@ -1,7 +1,12 @@
-// Source exposure: mixed (pinned listing, community names and the labelled sibling sources).
+// Source exposure: mixed (community headers; CrashLogger PDB names; symbol files; sibling source; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction and the sibling adaptations cited below.
-// Adapted bodies: GetLandMaterialType, ResumeMasterFileLoads and CancelMasterFileLoads (author-permission).
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// BSGeometry::shaderProperty: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); declared there as a NiPointer at offset 128, a raw pointer here
+// Code origin: adapted in part; original reconstruction, except the bodies named in the Adapted bodies line.
+// Names from the 2013 map and the Fallout 4 database are permitted by the 2026-11-22 decision in docs/authorizations.md.
+// Sibling pins: AGENTS.md ('Keep private inputs private') lists momusdigital/fnv_decomp@2b07cb3e (CC0-1.0) and momusdigital/f3_decomp@f5bac1b5 (CC0-1.0) as permitted sibling pins.
+// Adapted bodies: TES::GetLandMaterialType, TES::ResumeMasterFileLoads and TES::CancelMasterFileLoads (fo4-private@1b765c70, author-permission).
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/TESWorldSpace.h:63 (TESWorldSpace::GetWorldTerrainManager: name and declaration only)
 // Sibling source: fo4-private@1b765c70 src/Shared/FileIO/TES.cpp:158 (TES::GetLandMaterialType)
 // Sibling source: fo4-private@1b765c70 src/Shared/FileIO/TES.cpp:702 (TES::ResumeMasterFileLoads)
 // Sibling source: fo4-private@1b765c70 src/Shared/FileIO/TES.cpp:695 (TES::CancelMasterFileLoads)
@@ -16,6 +21,32 @@
 // 0x1b4660 TES::ScalarDeletingDestructor
 // CI hash: 0x1b4660 ?ScalarDeletingDestructor@TES@@QEAAPEAV1@I@Z
 // 0x1a2610 TES::GetWorldSpace
+// GrassManager::RemoveCellGrass, TES::GetLoadedCell, TESDataHandler::CreateCellAt, TESObjectLAND::GetGeometry, BGSTerrainManager::hasLOD: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESWorldSpace::GetWorldTerrainManager: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// BSGeometry, BSShaderProperty, BSShaderProperty::SetFlags, BSShaderProperty::EShaderPropertyFlag8, TESObjectLAND::loadedData, BGSTerrainManager, ShadowSceneNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectLAND::HasVertices, TESWorldSpace::CellAtCoordinates: SYMBOLS(tesv-2013-map); identification at these addresses is inferred
+// TESObjectLAND::Function2b2c60: GUESS(low)
+// ShadowSceneNode::Function150f340, BGSTerrainManager::Function516750, iTempExteriorBufferSize, g_grassGridRadius, g_shadowSceneNode, g_havokUpdateLock, g_unk219e5f5, kBlendMask, kLandLodBlendFlag, g_grassManager: GUESS(low)
+// 0x1a1830 TES::LockHavokUpdateMT
+// CI hash: 0x1a1830 ?LockHavokUpdateMT@TES@@QEAAX_N@Z
+// 0x1a1f10 TES::Function1a1f10
+// CI hash: 0x1a1f10 ?Function1a1f10@TES@@QEAAXPEAVTESWorldSpace@@@Z
+// 0x1a46c0 TES::AddGrassForGrid
+// CI hash: 0x1a46c0 ?AddGrassForGrid@TES@@QEAAXXZ
+// 0x1a47e0 TES::RemoveGrassForGrid
+// CI hash: 0x1a47e0 ?RemoveGrassForGrid@TES@@QEAAXXZ
+// 0x1a6070 TES::Function1a6070
+// CI hash: 0x1a6070 ?Function1a6070@TES@@QEAAXXZ
+// 0x1a7fb0 TES::Function1a7fb0
+// CI hash: 0x1a7fb0 ?Function1a7fb0@TES@@QEAAXXZ
+// 0x1a8150 TES::Function1a8150
+// CI hash: 0x1a8150 ?Function1a8150@TES@@QEAAXXZ
+// 0x1aa1a0 TES::InitDistantTextureBlending
+// CI hash: 0x1aa1a0 ?InitDistantTextureBlending@TES@@QEAAXXZ
+// 0x1aa240 TES::ActivateAllSubmergedReferencesIslands
+// CI hash: 0x1aa240 ?ActivateAllSubmergedReferencesIslands@TES@@QEAAXXZ
+// 0x1ab970 TES::UpdateLandLODBlendFlags
+// CI hash: 0x1ab970 ?UpdateLandLODBlendFlags@TES@@QEAAXXZ
 // TESWorldSpace, TESDataHandler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESDataHandler::UnloadCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function30fa00, Function5267c0, dataHandler, a_flag1, a_flag2: GUESS(low)
@@ -35,18 +66,79 @@
 #include "../bscore/MemoryLevelManager.h"
 #include "../bscore/MemoryManager.h"
 #include "../skyrim_shared/world/GridCellArray_226c40.h"
+#include "../bscore/BSSpinLock.h"
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESWorldSpace
 {
 public:
     void Function30fa00();
     TESObjectCELL* GetSkyCell();
+    TESObjectCELL* CellAtCoordinates(std::int32_t a_x, std::int32_t a_y);
+    class BGSTerrainManager* GetWorldTerrainManager();
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESDataHandler
 {
 public:
     void UnloadCell(TESObjectCELL* a_cell);
+    TESObjectCELL* CreateCellAt(std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_worldSpace, bool a_create);
+};
+
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+class BSShaderProperty
+{
+public:
+    enum class EShaderPropertyFlag8
+    {
+    };
+
+    void SetFlags(EShaderPropertyFlag8 a_flag, bool a_set);
+};
+
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+class BSGeometry
+{
+public:
+    std::uint8_t      unknown00[0x128];
+    BSShaderProperty* shaderProperty;  // 128
+};
+
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+class TESObjectLAND
+{
+public:
+    bool HasVertices() const { return loadedData != nullptr; }
+    void Function2b2c60();
+    BSGeometry* GetGeometry(std::uint32_t a_quad) const;
+
+    std::uint8_t unknown00[0x40];
+    void*        loadedData;  // 40
+};
+
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+class BGSTerrainManager
+{
+public:
+    void Function516750(TESObjectCELL* a_cell);
+
+    std::uint8_t unknown00[0x36];
+    bool         hasLOD;  // 36
+};
+
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+class GrassManager
+{
+public:
+    void RemoveCellGrass(TESObjectCELL* a_cell);
+};
+
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+class ShadowSceneNode
+{
+public:
+    void Function150f340(bool a_arg1, bool a_arg2);
 };
 
 void Function5267c0(void* a_arg);
@@ -58,6 +150,12 @@ void Functioncdd6d0(MemoryManager& a_manager, void* a_ptr) noexcept;
 extern TESDataHandler* dataHandler;
 extern std::uint32_t   iTempInteriorBufferSize;
 extern std::uint32_t   g_uGridsToLoad;
+extern std::uint32_t   iTempExteriorBufferSize;
+extern std::int32_t    g_grassGridRadius;
+extern GrassManager*   g_grassManager;
+extern ShadowSceneNode* g_shadowSceneNode;
+extern BSSpinLock      g_havokUpdateLock;
+extern bool            g_unk219e5f5;
 
 // Return the worldspace containing the current exterior grid.
 TESWorldSpace* TES::GetWorldSpace() const
@@ -209,4 +307,241 @@ __declspec(noinline) std::uint32_t TES::PurgeInteriorBuffer(bool a_checkAttached
         }
     }
     return purged;
+}
+
+// Takes or releases the havok update lock.
+void TES::LockHavokUpdateMT(bool a_lock)
+{
+    if (a_lock) {
+        g_havokUpdateLock.Lock(0);
+    } else {
+        g_havokUpdateLock.Unlock();
+    }
+}
+
+// Unloads every buffered exterior cell of one worldspace and closes the gaps in the buffer.
+void TES::Function1a1f10(TESWorldSpace* a_worldSpace)
+{
+    for (std::uint32_t i = 0; i < iTempExteriorBufferSize; ++i) {
+        TESObjectCELL* cell = exteriorBuffer[i];
+        if (!cell) {
+            continue;
+        }
+
+        TESWorldSpace* cellWorld = (cell->cellFlags & 1) ? nullptr : cell->worldSpace;
+        if (cellWorld != a_worldSpace) {
+            continue;
+        }
+
+        for (std::uint32_t j = 0; j < iTempExteriorBufferSize; ++j) {
+            if (cell == exteriorBuffer[j]) {
+                gridCells->Function227aa0(cell);
+                dataHandler->UnloadCell(cell);
+                exteriorBuffer[j] = nullptr;
+                for (std::uint32_t k = j; k < iTempExteriorBufferSize - 1; ++k) {
+                    exteriorBuffer[k] = exteriorBuffer[k + 1];
+                }
+                exteriorBuffer[iTempExteriorBufferSize - 1] = nullptr;
+                break;
+            }
+        }
+        --i;
+    }
+}
+
+// Inline helper of AddGrassForGrid and RemoveGrassForGrid: returns the loaded cell at the grid
+// coordinates, or asks the data handler for it. It is compared only as inlined into those two;
+// this unit does not claim an out-of-line copy.
+inline TESObjectCELL* TES::GetLoadedCell(std::int32_t a_x, std::int32_t a_y)
+{
+    std::uint32_t grids = g_uGridsToLoad;
+    std::int32_t half = static_cast<std::int32_t>(grids >> 1);
+    TESObjectCELL* cell = nullptr;
+    std::int32_t gridX = half - currentGridX + a_x;
+    std::int32_t gridY = half - currentGridY + a_y;
+
+    if (gridX < static_cast<std::int32_t>(grids) && gridY < static_cast<std::int32_t>(grids) && gridX >= 0 && gridY >= 0) {
+        cell = *gridCells->GetCellSlot(static_cast<std::uint32_t>(gridX), static_cast<std::uint32_t>(gridY));
+    }
+
+    if (!cell && worldSpace) {
+        cell = dataHandler->CreateCellAt(
+            static_cast<std::int16_t>(a_x),
+            static_cast<std::int16_t>(a_y),
+            worldSpace,
+            false);
+    }
+
+    return cell;
+}
+
+void TES::AddGrassForGrid()
+{
+    const std::int32_t radius = g_grassGridRadius;
+    for (std::int32_t y = currentGridY - radius; y <= currentGridY + radius; ++y) {
+        for (std::int32_t x = currentGridX - radius; x <= currentGridX + radius; ++x) {
+            TESObjectCELL* cell = GetLoadedCell(x, y);
+            if (cell) {
+                cell->QueueAddCellGrassTask();
+            }
+        }
+    }
+}
+
+void TES::RemoveGrassForGrid()
+{
+    const std::int32_t radius = g_grassGridRadius;
+    for (std::int32_t y = currentGridY - radius; y <= currentGridY + radius; ++y) {
+        for (std::int32_t x = currentGridX - radius; x <= currentGridX + radius; ++x) {
+            TESObjectCELL* cell = GetLoadedCell(x, y);
+            if (cell) {
+                g_grassManager->RemoveCellGrass(cell);
+            }
+        }
+    }
+}
+
+void TES::Function1a6070()
+{
+    for (std::uint32_t x = 0; x < g_uGridsToLoad; ++x) {
+        for (std::uint32_t y = 0; y < g_uGridsToLoad; ++y) {
+            TESObjectCELL* cell = *gridCells->GetCellSlot(x, y);
+            if (cell && IsAttached(cell)) {
+                cell->Function2c18e0(true);
+            }
+        }
+    }
+
+    if (worldSpace) {
+        TESObjectCELL* skyCell = worldSpace->GetSkyCell();
+        if (skyCell && IsAttached(skyCell)) {
+            skyCell->Function2c18e0(true);
+        }
+    }
+
+    g_shadowSceneNode->Function150f340(true, true);
+}
+
+void TES::Function1a7fb0()
+{
+    if (!dataHandler) {
+        return;
+    }
+
+    if (interiorCell && IsAttached(interiorCell)) {
+        interiorCell->Function2bf910(0);
+    }
+
+    for (std::uint32_t x = 0; x < g_uGridsToLoad; ++x) {
+        for (std::uint32_t y = 0; y < g_uGridsToLoad; ++y) {
+            TESObjectCELL* cell = *gridCells->GetCellSlot(x, y);
+            if (cell && IsAttached(cell)) {
+                cell->Function2bf910(0);
+            }
+        }
+    }
+
+    if (worldSpace) {
+        TESObjectCELL* skyCell = worldSpace->GetSkyCell();
+        if (skyCell && IsAttached(skyCell)) {
+            skyCell->Function2bf910(0);
+        }
+    }
+}
+
+void TES::Function1a8150()
+{
+    if (!dataHandler || !worldSpace) {
+        return;
+    }
+
+    BGSTerrainManager* terrainManager = worldSpace->GetWorldTerrainManager();
+    if (!terrainManager) {
+        return;
+    }
+
+    for (std::uint32_t x = 0; x < g_uGridsToLoad; ++x) {
+        for (std::uint32_t y = 0; y < g_uGridsToLoad; ++y) {
+            TESObjectCELL* cell = *gridCells->GetCellSlot(x, y);
+            if (cell && IsAttached(cell)) {
+                terrainManager->Function516750(cell);
+            }
+        }
+    }
+}
+
+void TES::InitDistantTextureBlending()
+{
+    for (std::uint32_t x = 0; x < g_uGridsToLoad; ++x) {
+        for (std::uint32_t y = 0; y < g_uGridsToLoad; ++y) {
+            TESObjectCELL* cell = *gridCells->GetCellSlot(x, y);
+            if (cell) {
+                TESObjectLAND* land = cell->Function2bcbf0();
+                if (land && land->HasVertices()) {
+                    cell->Function2bcbf0()->Function2b2c60();
+                }
+            }
+        }
+    }
+}
+
+void TES::ActivateAllSubmergedReferencesIslands()
+{
+    if (interiorCell) {
+        interiorCell->Function2cb270();
+        return;
+    }
+
+    for (std::uint32_t x = 0; x < g_uGridsToLoad; ++x) {
+        for (std::uint32_t y = 0; y < g_uGridsToLoad; ++y) {
+            TESObjectCELL* cell = *gridCells->GetCellSlot(x, y);
+            if (cell) {
+                cell->Function2cb270();
+            }
+        }
+    }
+}
+
+namespace {
+constexpr bool kBlendMask[5][5] = {
+    { false, false, false, false, false },
+    { false, false, true, false, false },
+    { false, true, true, true, false },
+    { false, false, true, false, false },
+    { false, false, false, false, false }
+};
+constexpr std::uint32_t kLandLodBlendFlag = 0x2E;
+}
+
+// Sets one flag on the land geometry of each cell of the five by five grid.
+void TES::UpdateLandLODBlendFlags()
+{
+    if (!worldSpace || !worldSpace->GetWorldTerrainManager()->hasLOD || g_uGridsToLoad != 5) {
+        return;
+    }
+
+    for (std::uint32_t x = 0; x < gridCells->length; ++x) {
+        for (std::uint32_t y = 0; y < gridCells->length; ++y) {
+            bool disableBlend = false;
+            if (g_unk219e5f5) {
+                if (x == 2 && y == 2) {
+                    disableBlend = true;
+                }
+            } else {
+                disableBlend = kBlendMask[x][y];
+            }
+
+            TESObjectCELL** cellSlot = gridCells->GetCellSlot(x, y);
+            if (cellSlot && *cellSlot) {
+                for (std::int32_t i = 0; i < 4; ++i) {
+                    BSGeometry* geom = (*cellSlot)->Function2bcbf0()->GetGeometry(i);
+                    if (geom) {
+                        geom->shaderProperty->SetFlags(
+                            static_cast<BSShaderProperty::EShaderPropertyFlag8>(kLandLodBlendFlag),
+                            disableBlend == false);
+                    }
+                }
+            }
+        }
+    }
 }

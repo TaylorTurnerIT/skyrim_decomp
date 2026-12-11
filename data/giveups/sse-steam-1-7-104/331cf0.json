@@ -8,7 +8,7 @@
       "tried": [
         "the same forms as for GetSleeping, with the sitting states"
       ],
-      "still_differs": "the target masks the state bitfield again before every comparison; every honest form masks it once",
+      "still_differs": "the target masks the state bitfield again before every comparison; every tried form masks it once",
       "suspected_cause": "as for GetSleeping: a signed-difference comparison helper reproduces every byte, but nothing shows the original had one",
       "best_similarity": 78.8,
       "similarity_basis": "aligned matching bytes",

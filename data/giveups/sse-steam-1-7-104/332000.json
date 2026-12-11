@@ -10,8 +10,8 @@
         "the flag shifted down and tested as a bit",
         "equivalent mask and extraction expressions"
       ],
-      "still_differs": "the target extracts the flag bit with a shift before the test; the honest forms test it with a mask",
-      "suspected_cause": "a generic helper that takes the bit index by value reproduces every byte, but nothing shows the original had one, so the draft does not use it",
+      "still_differs": "the target extracts the flag bit with a shift before the test; the tried forms test it with a mask",
+      "suspected_cause": "a generic helper that takes the bit index by value reproduces every byte, but nothing shows the original had one, so the draft does not use it; no permuter run was made, because the open question is the source form of the bit test",
       "best_similarity": 92.1,
       "similarity_basis": "aligned matching bytes",
       "model": "claude-opus-5-5",

@@ -12,7 +12,7 @@
         "a signed underlying type for the state enum",
         "the field read directly and through the community accessor with different neighbouring bitfield declarations"
       ],
-      "still_differs": "the target masks the state bitfield again before every comparison; every honest form masks it once",
+      "still_differs": "the target masks the state bitfield again before every comparison; every tried form masks it once",
       "suspected_cause": "a small helper that compares two states by their signed difference reproduces every byte, but nothing shows the original had one, so the draft does not use it",
       "best_similarity": 76.6,
       "similarity_basis": "aligned matching bytes",

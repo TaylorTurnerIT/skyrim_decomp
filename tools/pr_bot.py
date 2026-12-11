@@ -78,6 +78,7 @@ import record_store  # noqa: E402
 import symbol_map  # noqa: E402
 import target_hash_store  # noqa: E402
 import drafter_claim  # noqa: E402
+import pr_bot_usage  # noqa: E402
 import duplicate_rva  # noqa: E402
 import digest_v2  # noqa: E402
 import header_check  # noqa: E402
@@ -831,6 +832,7 @@ class GhMeter:
 
 
 METER = GhMeter()
+TOKENS = pr_bot_usage.TokenMeter()
 
 
 class GhBackoff:
@@ -2436,18 +2438,19 @@ class Bot:
         if self.dry_run:
             raise WouldSpend('review')
         text, reviewer = None, 'codex'
+        effort = effort or self.config['review_effort']
         if self.clock() >= self.codex_paused_until[0]:
             try:
-                result = self.run(['codex', 'exec', '--ignore-user-config', '--ignore-rules', '--ephemeral', '--model',
-                                   REVIEW_MODEL, '-c', f'model_reasoning_effort="{effort or self.config["review_effort"]}"',
-                                   '--sandbox', 'read-only',
-                                   '-c', 'approval_policy="never"', '--cd', self.tree, '--output-last-message', out,
-                                   '-'], cwd=self.tree, input=prompt.encode(), timeout=self.config['model_timeout'],
-                                  check=False)
+                # --json puts the token counts on stdout, and the errors there too instead of on stderr.
+                result = self.model_call('codex', REVIEW_MODEL, effort, prompt, out, [
+                    'codex', 'exec', '--ignore-user-config', '--ignore-rules', '--ephemeral', '--model',
+                    REVIEW_MODEL, '-c', f'model_reasoning_effort="{effort}"', '--sandbox', 'read-only',
+                    '-c', 'approval_policy="never"', '--cd', self.tree, '--output-last-message', out,
+                    '--json', '-'])
             except FileNotFoundError:
                 result, why = None, 'codex binary missing'
             else:
-                errors = [l for l in result.stderr.decode(errors='replace').splitlines() if l.startswith('ERROR')]
+                errors = pr_bot_usage.codex_errors(result.stdout, result.stderr)
                 why = errors[-1][:200] if errors else ''
                 if result.returncode == 0:
                     text = Path(out).read_text()
@@ -2459,17 +2462,36 @@ class Bot:
                       f'codex skipped for {CODEX_PAUSE // 60} min', file=sys.stderr, flush=True)
         if text is None:
             reviewer = CLAUDE_REVIEW_MODEL
-            result = self.run([CLAUDE_BIN, '-p', '--model', CLAUDE_REVIEW_MODEL, '--tools', 'Read,Grep,Glob',
-                               '--permission-mode', 'dontAsk', '--no-session-persistence'], cwd=self.tree,
-                              input=prompt.encode(), timeout=self.config['model_timeout'], check=False)
-            if result.returncode:
+            result = self.model_call('claude', CLAUDE_REVIEW_MODEL, None, prompt, out, [
+                CLAUDE_BIN, '-p', '--model', CLAUDE_REVIEW_MODEL, '--tools', 'Read,Grep,Glob',
+                '--permission-mode', 'dontAsk', '--no-session-persistence', '--output-format', 'json'])
+            text, failure = pr_bot_usage.claude_reply(result.stdout)
+            if result.returncode and not failure:
                 tail = (result.stderr or result.stdout).decode(errors='replace').strip().splitlines()
-                raise Stop(f'claude failed ({tail[-1][:200] if tail else result.returncode})')
-            text = result.stdout.decode(errors='replace')
+                failure = tail[-1][:200] if tail else result.returncode
+            if failure:
+                raise Stop(f'claude failed ({failure})')
             Path(out).write_text(text)
         print(f'{stamp()} reviewer: {reviewer}', file=sys.stderr, flush=True)
         self.used.reviewer = reviewer
         return text
+
+    def model_call(self, reviewer, model, effort, prompt, out, argv):
+        """Run one reviewer CLI and log its token use, also when the call times out."""
+        def log(result=None, why=None):
+            line = pr_bot_usage.record(TOKENS, self.work / pr_bot_usage.LOG_NAME, reviewer, model, effort, out,
+                                       time.monotonic() - started, result, why)
+            print(f'{stamp()} {line}', file=sys.stderr, flush=True)
+
+        started = time.monotonic()
+        try:
+            result = self.run(argv, cwd=self.tree, input=prompt.encode(), timeout=self.config['model_timeout'],
+                              check=False)
+        except subprocess.TimeoutExpired:
+            log(why='timeout')
+            raise
+        log(result)
+        return result
 
     def reviewed(self, state, key, fn, pr=None):
         """state.once for a review text, also recording which reviewer produced it."""
@@ -6909,7 +6931,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             now = time.time()
             listings += 1
             if now - reported >= METER_EVERY:
-                print(f'{stamp()} poll: {METER.report(listings)}', flush=True)
+                print(f'{stamp()} poll: {METER.report(listings)}; {TOKENS.report()}', flush=True)
                 reported, listings = now, 0
             bot.demand[0] = 0
             leak_policy = bot.leak_policy
