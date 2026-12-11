@@ -87,6 +87,16 @@ class WatcherTests(unittest.TestCase):
         self.assertEqual(self.pin.read_text().strip(), self.first)
 
 
+class WatchHoldTests(unittest.TestCase):
+    def test_only_an_explicit_zero_holds_the_pinned_revision(self):
+        sys.path.insert(0, str(ROOT / 'tools'))
+        import pr_bot
+        self.assertTrue(pr_bot.watch_main_held({'SR_BOT_WATCH_MAIN': '0'}))
+        self.assertTrue(pr_bot.watch_main_held({'SR_BOT_WATCH_MAIN': ' 0 '}))
+        for env in ({}, {'SR_BOT_WATCH_MAIN': ''}, {'SR_BOT_WATCH_MAIN': '1'}, {'SR_BOT_WATCH_MAIN': 'no'}):
+            self.assertFalse(pr_bot.watch_main_held(env))
+
+
 class ServiceArgumentsTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()

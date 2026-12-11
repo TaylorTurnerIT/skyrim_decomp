@@ -6808,6 +6808,11 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
                      refill_every, await_housekeeping, restart_on, watcher, watch_every)
 
 
+def watch_main_held(env):
+    """True when the operator holds the bot on its pinned revision (SR_BOT_WATCH_MAIN=0): no origin/main watch."""
+    return env.get('SR_BOT_WATCH_MAIN', '').strip() == '0'
+
+
 def watch_main(watcher):
     """One look at origin/main; every outcome other than "nothing new" is logged, a repeated one once."""
     try:
@@ -7222,7 +7227,13 @@ def main(argv=None):
         # The service wrapper that builds this command line lives in the operator's checkout and can be many
         # revisions older than the bot it starts, so the flag cannot be what turns the watch on: a bot with a
         # pin file and a source checkout watches origin/main on its own.
-        if a.restart_on and os.environ.get('SR_BOT_SRC') and not a.dry_run:
+        # An operator running a hand-deployed revision (one not yet on origin/main) sets SR_BOT_WATCH_MAIN=0 in the
+        # service's extra_env; otherwise the watch would pin the next origin/main and drop that revision.
+        held = watch_main_held(os.environ)
+        if held and a.restart_on and not a.dry_run:
+            print(f'{stamp()} poll: NOT watching origin/main for a new revision (SR_BOT_WATCH_MAIN=0); the pinned '
+                  'revision stays until the operator deploys another', flush=True)
+        elif a.restart_on and os.environ.get('SR_BOT_SRC') and not a.dry_run:
             watcher = pr_bot_deploy.MainWatcher(
                 bot.root, Path(os.environ['SR_BOT_SRC']), os.environ.get('SR_BOT_PYTHON') or sys.executable,
                 a.restart_on.resolve(), int(os.environ.get('SR_BOT_DRY_RUN_LIMIT', '10')), log=print)
