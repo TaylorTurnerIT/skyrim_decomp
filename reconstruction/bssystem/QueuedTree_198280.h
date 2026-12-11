@@ -5,14 +5,14 @@
 // QueuedTree, QueuedTree::QueuedTree, QueuedTree::AddTreeToManager: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTreeManager, BSTreeManager::QInstance: SYMBOLS(fo4-pdb) STANDIN
 // NiAVObject, NiRTTI, GetRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// g_treeManager, g_instance, g_bsTreeNodeRTTI, g_niNodeRTTI, AddTreeNode, AddNode, Unk_00, Unk_01: GUESS(low)
+// g_instance, g_bsTreeNodeRTTI, g_niNodeRTTI, AddTreeNode, AddNode, Unk_00, Unk_01: GUESS(low)
 #pragma once
 
 #include "bssystem/QueuedReference.h"
 
 class NiRTTI;
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+// Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class NiAVObject
 {
 public:

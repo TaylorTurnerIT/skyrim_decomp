@@ -6,7 +6,6 @@
 // SetCenter, Detach, ClearItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::IsReferenceListLocked: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectCELL::Function2bfb10: GUESS(low)
-// TESObjectCELL::GetCoordinates: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::QueueAddCellGrassTask: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectCELL::cellFlags, TESObjectCELL::worldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::Function2bcbf0, TESObjectCELL::Function2bf910, TESObjectCELL::Function2c18e0, TESObjectCELL::Function2cb270, GridCellArray::Function227aa0, TESObjectLAND, TESWorldSpace: GUESS(low) STANDIN
@@ -17,7 +16,7 @@
 class TESObjectLAND;
 class TESWorldSpace;
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+// Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESObjectCELL
 {
 public:
@@ -36,7 +35,6 @@ public:
     void Function2bfb10();
     bool IsReferenceListLocked();
     TESObjectLAND* Function2bcbf0();
-    void GetCoordinates(std::int32_t& a_x, std::int32_t& a_y) const;
     void QueueAddCellGrassTask();
     void Function2bf910(std::uint32_t a_arg);
     void Function2c18e0(bool a_arg);

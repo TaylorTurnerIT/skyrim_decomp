@@ -1,5 +1,6 @@
 // Source exposure: mixed (the pinned image listing; names and declarations come from the labelled header).
 // Code origin: original reconstruction from binary analysis.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Adapted bodies: none
 // 0x30d360 TESWorldSpace::Function30d360
@@ -25,7 +26,7 @@ void TESWorldSpace::Function30d360(TESObjectCELL* a_cell)
     if (file && !file->IsRecordFileLoaded()) {
         return;
     }
-    if (!g_dataHandler->IsFormIDCreated(a_cell->formID)) {
+    if (!dataHandler->IsFormIDCreated(a_cell->formID)) {
         g_unk3223E18->Function616430(a_cell, 0);
     }
     Function30ebe0(a_cell);

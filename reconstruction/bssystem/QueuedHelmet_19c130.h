@@ -15,21 +15,21 @@
 
 void operator delete(void* a_ptr, std::size_t a_size) noexcept;
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+// Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class NiAVObject
 {
 public:
     void DecRefCount();
 };
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+// Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class FaceGenNode
 {
 public:
     void DecRefCount();
 };
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+// Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class BipedAnim
 {
 public:

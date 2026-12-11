@@ -1,5 +1,7 @@
 // Source exposure: mixed (the pinned image listing; names and declarations come from the labelled header).
 // Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Adapted bodies: none
 // 0x2a1790 ExteriorCellLoader::~ExteriorCellLoader
@@ -73,7 +75,7 @@ void ExteriorCellLoader::LoadCellData(EXTERIOR_CELL_DATA& a_data)
         a_data.cell = a_data.world->Function30d0e0(a_data.x, a_data.y);
     }
     if (!a_data.cell) {
-        a_data.cell = g_dataHandler->NewCell(nullptr, a_data.x, a_data.y, a_data.world);
+        a_data.cell = dataHandler->NewCell(nullptr, a_data.x, a_data.y, a_data.world);
     }
     if (a_data.cell) {
         a_data.cell->Function2bd4b0();

@@ -1,5 +1,6 @@
-// Source exposure: mixed (sibling source; the pinned image listing).
+// Source exposure: mixed (sibling source; community declarations; CrashLogger PDB names; Address Library name list; the pinned image listing).
 // Code origin: adapted in part; TESObjectCELL::SetDetachTime is adapted from momusdigital/fnv_decomp@2b07cb3e (cited below), the other functions are an original reconstruction from binary analysis.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling pins: AGENTS.md ('Keep private inputs private') lists momusdigital/fnv_decomp@2b07cb3e (CC0-1.0) and momusdigital/f3_decomp@f5bac1b5 (CC0-1.0) as permitted sibling pins.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Adapted bodies: TESObjectCELL::SetDetachTime (momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
@@ -41,25 +42,25 @@ void TESObjectCELL::SetDetachTime(std::uint32_t a_time, bool a_force)
         extraList.SetDetachTime(a_time);
     }
     if (a_time != 0) {
-        AddChange(0x40000000);
+        AddChange(ChangeFlags::kDetachTime);
         if (!(cellFlags & 1)) {
             std::int32_t x;
             std::int32_t y;
             GetCoordinates(x, y);
-            if (x < -128 || x > 127 || y < -128 || y > 127) {
-                AddChange(0x10000000);
+            if (x < INT8_MIN || x > INT8_MAX || y < INT8_MIN || y > INT8_MAX) {
+                AddChange(ChangeFlags::kExteriorShort);
             } else {
-                AddChange(0x20000000);
+                AddChange(ChangeFlags::kExteriorChar);
             }
         }
     } else {
-        RemoveChange(0x70000000);
+        RemoveChange(ChangeFlags::kExteriorShort | ChangeFlags::kExteriorChar | ChangeFlags::kDetachTime);
     }
 }
 
 void TESObjectCELL::Function2c09a0(bool a_arg1, bool a_arg2)
 {
-    if (g_dataHandler && !g_dataHandler->Function1c2280()) {
+    if (dataHandler && !dataHandler->Function1c2280()) {
         spinLock.Lock(0);
         g_unk219E570->Function77a9e0(this, a_arg1, a_arg2);
         ExitReferenceListLock();

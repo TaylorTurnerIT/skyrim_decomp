@@ -1,4 +1,4 @@
-// Source exposure: mixed (target listing, anonymous sibling and unverified names).
+// Source exposure: mixed (target listing; community headers; CrashLogger PDB names; symbol files; anonymous sibling and unverified names).
 // Code origin: adapted in part; original declarations, except the members named in the Adapted bodies line.
 // Adapted bodies: TES::GetLandMaterialType, TES::ResumeMasterFileLoads and TES::CancelMasterFileLoads (fo4-private@1b765c70, author-permission).
 // Names from the 2013 map and the Fallout 4 database are permitted by the 2026-11-22 decision in docs/authorizations.md.
@@ -15,13 +15,13 @@
 // TES::gridCells, TES::interiorCell, TES::interiorBuffer, TES::unk134, GridCellArray, TESObjectCELL, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TES::PurgeBufferedCells: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TES::PurgeInteriorBuffer, TES::UpdateFadeNodesForAttachedCells: CRASHLOGGER_PDB(59818@2026.10.24)
-// TES::Function1a18f0, TES::Function1ab460, TES::Function1ab800, TES::Function1a5d30, g_tes, unknown80, unknownD0, unknown135: GUESS(low)
+// TES::Function1a18f0, TES::Function1ab460, TES::Function1ab800, TES::Function1a5d30, g_tes, unknown80, unknown135: GUESS(low)
 // TES::currentGridX, TES::currentGridY, TES::currentQueuedX, TES::currentQueuedY, TES::GetLoadedCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // TES::AddGrassForGrid, TES::RemoveGrassForGrid, TES::UpdateLandLODBlendFlags: CRASHLOGGER_PDB(59818@2026.10.24)
 // TES::InitDistantTextureBlending, TES::ActivateAllSubmergedReferencesIslands: CRASHLOGGER_PDB(59818@2026.10.24)
 // TES::exteriorBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TES::LockHavokUpdateMT: SYMBOLS(tesv-2013-map); identification at this address is inferred
-// TES::Function1a1f10, TES::Function1a6070, TES::Function1a7fb0, TES::Function1a8150, unk12C, unknownB0, unknownD8: GUESS(low)
+// TES::Function1a1f10, TES::Function1a6070, TES::Function1a7fb0, TES::Function1a8150, unk12C, unknownD8: GUESS(low)
 #pragma once
 
 #include "../skyrim_shared/world/ExteriorCellLoader.h"

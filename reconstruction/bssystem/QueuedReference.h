@@ -25,7 +25,7 @@ public:
     std::uint32_t handle;  // 00
 };
 
-// RULE-EXCEPTION: R1, partial view of the class: QueuedFile.h declares the whole class; the queued units of this
+// Partial stand-in, open R1 work: QueuedFile.h declares the whole class; the queued units of this
 // header need only its size, a constructor and the virtual destructor. Bases and layout beyond them are guesses.
 class QueuedFile
 {

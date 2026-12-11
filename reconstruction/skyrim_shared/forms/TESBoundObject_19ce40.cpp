@@ -1,5 +1,6 @@
 // Source exposure: mixed (the pinned image listing; names and declarations come from the labelled header).
 // Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // 0x19ce40 TESBoundObject::Function19ce40
 // CI hash: 0x19ce40 ?Function19ce40@TESBoundObject@@QEAAPEAXPEAVTESObjectREFR@@@Z
@@ -17,7 +18,7 @@ void* TESBoundObject::Function19ce40(TESObjectREFR* a_ref)
             std::uint32_t sex = 0;
             if (a_ref) {
                 if (auto* owner = a_ref->GetOwner()) {
-                    if (owner->formType == 0x2B) {
+                    if (owner->formType == FormType::NPC) {
                         sex = static_cast<TESNPC*>(owner)->Function3afeb0();
                     }
                 }

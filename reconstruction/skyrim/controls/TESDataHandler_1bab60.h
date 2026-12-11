@@ -1,18 +1,18 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
-// Code origin: original reconstruction from binary analysis; declarations from CommonLibSSE-NG (MIT) and CrashLogger PDB.
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, symbol files).
+// Code origin: original reconstruction from binary analysis; declarations from CommonLibSSE-NG (MIT).
 // Names from the 2013 map and the Fallout 4 database are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESDataHandler, TESObjectCELL, TESWorldSpace, cellFlags, SetFormEditorID, InitItemImpl: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESDataHandler::NewCell, TESWorldSpace::CellAtCoordinates: SYMBOLS(tesv-2013-map); identification at these addresses is inferred
+// TESObjectCELL, TESWorldSpace, cellFlags, SetFormEditorID, InitItemImpl: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetCellCoordinates, Function2bf550, Function2bbc80, Function30ea60, unk008, unk042: GUESS(low)
 #pragma once
 
 #include "bscore/MemoryManager.h"
+#include "skyrim/controls/TESDataHandler.h"
 #include <cstddef>
 #include <cstdint>
 
 // 51 virtual slots precede SetFormEditorID.
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+// Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESObjectCELL {
 public:
     static void* operator new(std::size_t a_size)
@@ -43,15 +43,9 @@ public:
 static_assert(offsetof(TESObjectCELL, cellFlags) == 0x40, "cell flags offset");
 static_assert(sizeof(TESObjectCELL) == 0x148, "cell size");
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+// Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESWorldSpace {
 public:
-    TESObjectCELL* CellAtCoordinates(std::int32_t a_x, std::int32_t a_y);
     bool Function30ea60(TESObjectCELL* a_cell);
-};
-
-class TESDataHandler {
-public:
-    TESObjectCELL* NewCell(const char* a_editorID, std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_world);
 };
 

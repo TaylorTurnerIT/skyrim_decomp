@@ -1,21 +1,22 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers, sibling-fnv).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, sibling-fnv, CrashLogger PDB names, Address Library name list).
 // Code origin: adapted in part; TESObjectCELL::SetDetachTime is adapted from momusdigital/fnv_decomp@2b07cb3e (cited below), the other members are an original reconstruction from binary analysis, a second partial view of the class (see TESObjectCELL.h).
 // Adapted bodies: TESObjectCELL::SetDetachTime (momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Sibling pins: AGENTS.md ('Keep private inputs private') lists momusdigital/fnv_decomp@2b07cb3e (CC0-1.0) and momusdigital/f3_decomp@f5bac1b5 (CC0-1.0) as permitted sibling pins.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell.cpp:6609
 // SetDetachTime: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// TESObjectCELL, TESForm, BaseFormComponent, ExtraDataList, EXTERIOR_DATA, LOADED_CELL_DATA, BSTArray, BGSWaterUpdateI, TESDataHandler, AddChange, RemoveChange, cellFlags, extraList, cellX, cellY, loadedData, waterObjects, exterior, spinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCELL, TESForm, BaseFormComponent, ExtraDataList, EXTERIOR_DATA, LOADED_CELL_DATA, BSTArray, BGSWaterUpdateI, AddChange, RemoveChange, cellFlags, extraList, cellX, cellY, loadedData, waterObjects, exterior, spinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExitReferenceListLock: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // ExitReferenceListLock source: docs/authorizations.md: "meh321's Address Library database and its name lists may be used: the maintainer reports that the author agreed on Discord (maintainer statement, 2026-11-12, recorded by the orchestrator; no written licence file exists, so cite it as \"used with the author's permission as reported by the maintainer\")."
 // Unload, UnloadCellMopp: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetDisabled: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function2c09a0, Function2c1330, Function2cc340, Function16f140, Function16f000, Function3fccc0, Function7dc990, Function5266e0, Function1c2280, Function77a9e0, Unk16f140, Unk31DEF30, Unk219E570, Unk21A05D8, UnkD8Elem, WaterObjElem, SaveLoadView, unk340, unk44, unk46, unkD8, unk108, unk16C, unk170, unk174, g_unk31DEF30, g_unk21A05D8, g_unk219E570, g_dataHandler, waterUpdate, ExtraDataList::SetDetachTime, SetUnk16C, SetUnk170, SetUnk174: GUESS(low) STANDIN
-// TESObjectCELL::GetCoordinates: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Function2c09a0, Function2c1330, Function2cc340, Function16f140, Function16f000, Function3fccc0, Function7dc990, Function5266e0, Function77a9e0, Unk16f140, Unk31DEF30, Unk219E570, Unk21A05D8, UnkD8Elem, WaterObjElem, SaveLoadView, unk340, unk44, unk46, unkD8, unk108, unk16C, unk170, unk174, g_unk31DEF30, g_unk21A05D8, g_unk219E570, waterUpdate, ExtraDataList::SetDetachTime, SetUnk16C, SetUnk170, SetUnk174: GUESS(low) STANDIN
+// TESObjectCELL::GetCoordinates, ChangeFlags, ChangeFlag, kExteriorShort, kExteriorChar, kDetachTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // gBGSSaveLoadGame, unk340: GUESS(low); not taken from the sibling, whose names for the save-load object and its flag word differ.
 #pragma once
 
 #include "FlagWord.h"
+#include "skyrim/controls/TESDataHandler.h"
 #include "bscore/BSSpinLock.h"
 #include <cstddef>
 #include <cstdint>
@@ -50,12 +51,6 @@ public:
     void Function7dc990();
 };
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
-class TESDataHandler {
-public:
-    bool Function1c2280();
-};
-
 struct Unk219E570 {
     void Function77a9e0(TESObjectCELL* a_cell, bool a_arg1, bool a_arg2);
 };
@@ -63,10 +58,9 @@ struct Unk219E570 {
 extern SaveLoadView* gBGSSaveLoadGame;
 extern Unk31DEF30* g_unk31DEF30;
 extern Unk21A05D8* g_unk21A05D8;
-extern TESDataHandler* g_dataHandler;
 extern Unk219E570* g_unk219E570;
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+// Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class BaseFormComponent {
 public:
     virtual ~BaseFormComponent();
@@ -75,7 +69,7 @@ public:
     virtual void Unk_03();
 };
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+// Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESForm : public BaseFormComponent {
 public:
     virtual void Unk_04();
@@ -93,7 +87,7 @@ struct EXTERIOR_DATA {
     std::int32_t cellY;  // 04
 };
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+// Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class ExtraDataList {
 public:
     void SetDetachTime(std::uint32_t a_time);
@@ -136,9 +130,17 @@ struct WaterObjElem {
     BGSWaterCollisionManager::BGSWaterUpdateI waterUpdate;  // 20
 };
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+// Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESObjectCELL : public TESForm {
 public:
+    struct ChangeFlags {
+        enum ChangeFlag : std::uint32_t {
+            kExteriorShort = 1 << 28,
+            kExteriorChar = 1 << 29,
+            kDetachTime = 1 << 30
+        };
+    };
+
     void SetDetachTime(std::uint32_t a_time, bool a_force);
     void Unload();
     void Function2cc340();

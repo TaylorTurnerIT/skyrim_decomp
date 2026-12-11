@@ -1,5 +1,6 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
 // QueuedHead, QueuedHead::QueuedHead: CRASHLOGGER_PDB(59818@2026.10.24)
 // ref, unk3C, unk40, unk48: GUESS(low)
 #pragma once

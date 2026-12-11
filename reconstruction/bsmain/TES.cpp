@@ -21,10 +21,10 @@
 // 0x1b4660 TES::ScalarDeletingDestructor
 // CI hash: 0x1b4660 ?ScalarDeletingDestructor@TES@@QEAAPEAV1@I@Z
 // 0x1a2610 TES::GetWorldSpace
-// GrassManager::RemoveCellGrass, TES::GetLoadedCell, TESDataHandler::CreateCellAt, TESObjectLAND::GetGeometry, BGSTerrainManager::hasLOD: CRASHLOGGER_PDB(59818@2026.10.24)
+// GrassManager::RemoveCellGrass, TES::GetLoadedCell, TESObjectLAND::GetGeometry, BGSTerrainManager::hasLOD: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESWorldSpace::GetWorldTerrainManager: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BSGeometry, BSShaderProperty, BSShaderProperty::SetFlags, BSShaderProperty::EShaderPropertyFlag8, TESObjectLAND::loadedData, BGSTerrainManager, ShadowSceneNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectLAND::HasVertices, TESWorldSpace::CellAtCoordinates: SYMBOLS(tesv-2013-map); identification at these addresses is inferred
+// TESObjectLAND::HasVertices: SYMBOLS(tesv-2013-map); identification at this address is inferred
 // TESObjectLAND::Function2b2c60: GUESS(low)
 // ShadowSceneNode::Function150f340, BGSTerrainManager::Function516750, iTempExteriorBufferSize, g_grassGridRadius, g_shadowSceneNode, g_havokUpdateLock, g_unk219e5f5, kBlendMask, kLandLodBlendFlag, g_grassManager: GUESS(low)
 // 0x1a1830 TES::LockHavokUpdateMT
@@ -47,9 +47,8 @@
 // CI hash: 0x1aa240 ?ActivateAllSubmergedReferencesIslands@TES@@QEAAXXZ
 // 0x1ab970 TES::UpdateLandLODBlendFlags
 // CI hash: 0x1ab970 ?UpdateLandLODBlendFlags@TES@@QEAAXXZ
-// TESWorldSpace, TESDataHandler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESDataHandler::UnloadCell: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function30fa00, Function5267c0, dataHandler, a_flag1, a_flag2: GUESS(low)
+// TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Function30fa00, Function5267c0, a_flag1, a_flag2: GUESS(low)
 // Function1b3290, Functioncdd6d0: GUESS(low)
 // TESWorldSpace::GetSkyCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_uGridsToLoad, IsAttached: GUESS(low)
@@ -67,26 +66,18 @@
 #include "../bscore/MemoryManager.h"
 #include "../skyrim_shared/world/GridCellArray_226c40.h"
 #include "../bscore/BSSpinLock.h"
+#include "../skyrim/controls/TESDataHandler.h"
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+// Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESWorldSpace
 {
 public:
     void Function30fa00();
     TESObjectCELL* GetSkyCell();
-    TESObjectCELL* CellAtCoordinates(std::int32_t a_x, std::int32_t a_y);
     class BGSTerrainManager* GetWorldTerrainManager();
 };
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
-class TESDataHandler
-{
-public:
-    void UnloadCell(TESObjectCELL* a_cell);
-    TESObjectCELL* CreateCellAt(std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_worldSpace, bool a_create);
-};
-
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+// Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class BSShaderProperty
 {
 public:
@@ -97,7 +88,7 @@ public:
     void SetFlags(EShaderPropertyFlag8 a_flag, bool a_set);
 };
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+// Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class BSGeometry
 {
 public:
@@ -105,7 +96,7 @@ public:
     BSShaderProperty* shaderProperty;  // 128
 };
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+// Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESObjectLAND
 {
 public:
@@ -117,7 +108,7 @@ public:
     void*        loadedData;  // 40
 };
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+// Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class BGSTerrainManager
 {
 public:
@@ -127,14 +118,14 @@ public:
     bool         hasLOD;  // 36
 };
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+// Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class GrassManager
 {
 public:
     void RemoveCellGrass(TESObjectCELL* a_cell);
 };
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+// Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class ShadowSceneNode
 {
 public:
@@ -147,7 +138,6 @@ void Function5267c0(void* a_arg);
 void Function1b3290(TES** a_tes);
 void Functioncdd6d0(MemoryManager& a_manager, void* a_ptr) noexcept;
 
-extern TESDataHandler* dataHandler;
 extern std::uint32_t   iTempInteriorBufferSize;
 extern std::uint32_t   g_uGridsToLoad;
 extern std::uint32_t   iTempExteriorBufferSize;

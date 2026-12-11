@@ -1,16 +1,16 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, CrashLogger PDB names, symbol files).
 // Code origin: original reconstruction from binary analysis; a second view of the class in TESWorldSpace.h for two functions.
 // Names from the 2013 map and the Fallout 4 database are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESWorldSpace, TESObjectCELL, TESDataHandler, TESFile, TESForm, BaseFormComponent, BGSLargeRefData, BGSEncounterZone, BGSLocation, formID, formFlags, cellFlags, worldSpace, largeRefData, encounterZone, location: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESWorldSpace, TESObjectCELL, TESFile, TESForm, BaseFormComponent, BGSLargeRefData, BGSEncounterZone, BGSLocation, formID, formFlags, cellFlags, worldSpace, largeRefData, encounterZone, location: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AddCompileIndex, GetFile, LookupByID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IsFormIDCreated: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESWorldSpace::GetLocation: SYMBOLS(tesv-2013-map); identification at this address is inferred
-// Function30d360, Function291880, Function616430, Function30ebe0, IsRecordFileLoaded, Unk3223E18, g_dataHandler, g_unk3223E18, gDefaultEncounterZone: GUESS(low) STANDIN
+// Function30d360, Function291880, Function616430, Function30ebe0, IsRecordFileLoaded, Unk3223E18, g_unk3223E18, gDefaultEncounterZone: GUESS(low) STANDIN
 // encounterZoneID: GUESS(low) STANDIN; the union of this id with the encounterZone pointer at 0x220 is an unproven layout guess
 #pragma once
 
 #include "FlagWord.h"
+#include "skyrim/controls/TESDataHandler.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -18,13 +18,13 @@ class BGSLocation;
 class TESWorldSpace;
 class TESObjectCELL;
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+// Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESFile {
 public:
     bool IsRecordFileLoaded();
 };
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+// Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class BaseFormComponent {
 public:
     virtual ~BaseFormComponent();
@@ -33,7 +33,7 @@ public:
     virtual void Unk_03();
 };
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+// Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESForm : public BaseFormComponent {
 public:
     static void     AddCompileIndex(std::uint32_t& a_id, TESFile* a_file);
@@ -49,7 +49,7 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+// Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESObjectCELL : public TESForm {
 public:
     std::uint8_t   unk020[0x20];  // 020
@@ -60,35 +60,28 @@ public:
 static_assert(offsetof(TESObjectCELL, cellFlags) == 0x40, "cell flags offset");
 static_assert(offsetof(TESObjectCELL, worldSpace) == 0x128, "cell world offset");
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
-class TESDataHandler {
-public:
-    bool IsFormIDCreated(std::uint32_t a_formID);
-};
-
 class Unk3223E18 {
 public:
     void Function616430(TESObjectCELL* a_cell, std::uint32_t a_arg);
 };
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+// Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 struct BGSLargeRefData {
     void Function291880();
 };
 
 // The location sits at 0x28.
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+// Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class BGSEncounterZone : public TESForm {
 public:
     std::uint8_t unk20[0x8];  // 20
     BGSLocation* location;    // 28
 };
 
-extern TESDataHandler* g_dataHandler;
 extern Unk3223E18* g_unk3223E18;
 extern BGSEncounterZone* gDefaultEncounterZone;
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
+// Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESWorldSpace : public TESForm {
 public:
     void Function30d360(TESObjectCELL* a_cell);
