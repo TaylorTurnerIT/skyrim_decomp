@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x101c660",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used explicit found-pointer loop with post-loop check",
+        "Tested break-on-match vs loop-condition check"
+      ],
+      "still_differs": "173 vs 185 bytes; MSVC either jump-threads the hit directly to the call or folds the null check into a conditional move.",
+      "suspected_cause": "Original container lookup helper kept the post-loop null test separate from the search loop exit.",
+      "best_similarity": 27.03,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

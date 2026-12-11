@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x18b090",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "early return true inside the loop",
+        "same flag accumulated with logical and in the loop condition",
+        "same flag accumulated with bitwise and of the two field comparisons",
+        "two-step flag update with a named slot-equal local"
+      ],
+      "still_differs": "the candidate is 125 bytes of 129 and identical in length to the target in its best form, but the image builds the equality flag with a conditional move while the candidate uses a branch, and the count-mismatch prologue is laid out differently",
+      "suspected_cause": "if-conversion and prologue scheduling of the same-flag loop; the array offsets, slot stride and compared fields match",
+      "best_similarity": 30.2,
+      "similarity_basis": "aligned matching bytes 39 of 129",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

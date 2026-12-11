@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1569550",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reconstructed active light filtering, cold branch structure, and callee invocations",
+        "tested local variable ordering and loop pointer caching"
+      ],
+      "still_differs": "callee-saved register assignment is swapped and shrink-wrapped save placement shifts chained unwind offsets",
+      "suspected_cause": "compiler callee-saved register allocation and shrink-wrapping placement",
+      "best_similarity": 66.42,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

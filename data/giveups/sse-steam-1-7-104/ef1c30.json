@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xef1c30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reconstructed stream reads, renderer creation dispatch, and remap-array loading",
+        "varied stream-pointer caching and length scaling expressions"
+      ],
+      "still_differs": "final remap-array read schedules the element-count scaling before storing the allocated pointer and copying the stream pointer",
+      "suspected_cause": "compiler instruction scheduling in the final call argument setup",
+      "best_similarity": 95.54,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

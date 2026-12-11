@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x156fee0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reconstructed LOD visibility mask checks, skin-instance handling, and parent OnVisible dispatch",
+        "tested inline vs hoisted LOD bit-mask helper expressions"
+      ],
+      "still_differs": "keeping the mask inline causes a short scheduling swap around the first skin-instance null check; hoisting fixes schedule but swaps two callee-saved registers",
+      "suspected_cause": "compiler scheduling vs callee-saved register assignment trade-off",
+      "best_similarity": 82.33,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

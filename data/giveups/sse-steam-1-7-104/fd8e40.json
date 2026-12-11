@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfd8e40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "two-argument and five-argument Update signatures",
+        "do-while and for loop forms over the particle array",
+        "one and three wind-global locals before the adds",
+        "const and non-const global declarations",
+        "y/z/x field order"
+      ],
+      "still_differs": "the candidate is 125 bytes like the target; the loop, the age clamp, the strength scale and the three stores match, but the image loads all three direction globals before the maximum and keeps the time and zero in XMM5/XMM4, while the candidate loads each global just before its add and uses XMM4/XMM3",
+      "suspected_cause": "scheduling of the three loop-invariant global loads and the XMM register numbering; the callee set is empty and the control flow matches",
+      "best_similarity": 44.8,
+      "similarity_basis": "aligned matching bytes 56 of 125",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

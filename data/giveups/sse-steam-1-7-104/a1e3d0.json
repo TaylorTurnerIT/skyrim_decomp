@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xa1e3d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "early-return float unpack helper",
+        "local-result float unpack helper",
+        "inline UnpackArgument<float>"
+      ],
+      "still_differs": "the candidate is 192 bytes against 193; the prologue and helper tail call use a different register allocation and branch layout, while the float unpack sequence itself matches",
+      "suspected_cause": "the wrapper/helper boundary is inferred; the target's shared helper signature and the source register allocation disagree",
+      "best_similarity": 50.8,
+      "similarity_basis": "aligned matching bytes 98 of 193",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

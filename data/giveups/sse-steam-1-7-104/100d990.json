@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x100d990",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reconstructed TLS memory-context RAII guard, texture-2D descriptor setup, and RendererData allocation",
+        "tested aggregate initialization, zero-initialization, and field-by-field assignment orders for the shader-resource-view descriptor"
+      ],
+      "still_differs": "order of two stores and temporary register choice when populating the shader-resource-view descriptor differ",
+      "suspected_cause": "compiler store scheduling and register tie-breaking for small stack struct initialization",
+      "best_similarity": 98.43,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

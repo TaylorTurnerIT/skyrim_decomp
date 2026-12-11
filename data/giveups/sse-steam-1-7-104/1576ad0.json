@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1576ad0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Reordered branch return paths and local lifetime",
+        "Adjusted guard and flag-store placement before return"
+      ],
+      "still_differs": "250/257 bytes match; only the final epilogue ordering between callee-saved reload and return-flag store differs.",
+      "suspected_cause": "Minor epilogue scheduling difference from local lifetime or branch merge shape.",
+      "best_similarity": 97.28,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

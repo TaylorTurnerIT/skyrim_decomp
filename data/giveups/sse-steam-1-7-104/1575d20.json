@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1575d20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reconstructed fade calculation and frustum plane-culling loop under fast floating-point recipe",
+        "varied loop induction variable and temporary placement"
+      ],
+      "still_differs": "volatile register assignment rotates across the plane-culling loop, shifting prologue save offsets",
+      "suspected_cause": "compiler register allocator rotation in the culling loop",
+      "best_similarity": 64.38,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

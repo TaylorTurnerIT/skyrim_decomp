@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x154cbf0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "tested direct bitwise-OR, std::bitset::set, by-value bit-set helpers, and bit-test-and-set intrinsics"
+      ],
+      "still_differs": "updating two constant bit positions compiles to memory-form updates rather than register load-modify-store sequences",
+      "suspected_cause": "compiler instruction selection for constant bit-mask updates in single-TU compilation",
+      "best_similarity": 21.52,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

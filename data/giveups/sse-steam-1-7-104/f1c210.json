@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf1c210",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Guarded block copy with nested size and pointer checks",
+        "Factored reset path before and after size validation"
+      ],
+      "still_differs": "Candidate is 5 bytes larger with hoisted pointer load and jump-threaded null check.",
+      "suspected_cause": "Original helper inlining or early-return structure prevented jump-threading of the post-reset check.",
+      "best_similarity": 59.26,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

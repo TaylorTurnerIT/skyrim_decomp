@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf73b50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reference parameter and pointer parameter spellings",
+        "copy helper taking a reference instead of a pointer",
+        "value loaded through a named local pointer"
+      ],
+      "still_differs": "the candidate is 100 bytes like the target; the base call, the triple load, the default-point comparison and the valid flag all match, but the incoming stream pointer is kept in RDI by the candidate and in RBX by the image",
+      "suspected_cause": "the saved-register choice for the stream pointer across the base call; the call set and the body order match",
+      "best_similarity": 84.0,
+      "similarity_basis": "aligned matching bytes 84 of 100",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

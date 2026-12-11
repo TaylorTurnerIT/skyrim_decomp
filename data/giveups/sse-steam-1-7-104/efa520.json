@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xefa520",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reconstructed field comparisons and vertex/normal/color/UV buffer equality loops under fast floating-point recipe",
+        "tested index and pointer loop forms across buffer comparisons"
+      ],
+      "still_differs": "buffer-pointer register assignment, stride scaling form, and loop strength reduction differ",
+      "suspected_cause": "compiler loop-induction and register-allocation heuristics across multi-buffer comparisons",
+      "best_similarity": 18.99,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

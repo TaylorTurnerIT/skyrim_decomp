@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x100c560",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Matched dynamic buffer map loop and lock acquisition",
+        "Tested direct literal vs local variable for the Map call argument"
+      ],
+      "still_differs": "319 vs 311 bytes; the flag argument stays in a register instead of being stored directly into the outgoing stack slot.",
+      "suspected_cause": "Control flow or argument type around the polling loop shifts register allocation by one callee-saved register.",
+      "best_similarity": 53.38,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

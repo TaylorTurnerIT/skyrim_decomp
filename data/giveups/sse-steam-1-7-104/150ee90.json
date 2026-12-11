@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x150ee90",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reconstructed bounding-sphere distance filtering and active-light array iteration",
+        "tested iterator and index-based empty-check forms"
+      ],
+      "still_differs": "a single zero-register operand choice differs in the empty-array check at iterator begin",
+      "suspected_cause": "compiler zero-register allocation preference",
+      "best_similarity": 97.97,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

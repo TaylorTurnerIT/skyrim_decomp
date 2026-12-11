@@ -34,6 +34,30 @@ class HintTests(unittest.TestCase):
         self.assertEqual(pr_bot.ci_hash_hints(text, [0xeee380]), {'?Impl@A@@QEAAXXZ': '0xeee380'})
         self.assertEqual(pr_bot.ci_hash_hints(text, []), {})
 
+    def test_ci_hash_hints_read_the_same_window_as_the_binder_and_ci(self):
+        sys.path.insert(0, str(Path(pr_bot.__file__).resolve().parent / 'verifier'))
+        import bind
+        first = '// CI hash: 0x10 ?first@@YAXXZ\n'
+        pad = '//' + 'x' * (bind.HINT_WINDOW - len(first) - 10) + '\n'
+        cut = '// CI hash: 0x20 ?second_long_symbol@@YAXXZ\n'
+        text = first + pad + cut + 'int x;\n'
+        self.assertEqual(pr_bot.ci_hash_hints(text, [0x10, 0x20]), {'?first@@YAXXZ': '0x10'})
+        crlf = text.replace('\n', '\r\n')
+        self.assertEqual(pr_bot.ci_hash_hints(crlf, [0x10, 0x20]), pr_bot.ci_hash_hints(text, [0x10, 0x20]))
+
+    def test_ci_hash_hints_ignore_a_byte_order_mark_at_the_window_edge(self):
+        sys.path.insert(0, str(Path(pr_bot.__file__).resolve().parent / 'verifier'))
+        import bind
+        first = '// CI hash: 0x10 ?first@@YAXXZ\n'
+        last = '// CI hash: 0x20 ?second@@YAXXZ\n'
+        pad = '//' + 'x' * (bind.HINT_WINDOW - len(first) - len(last) - 3) + '\n'
+        text = first + pad + last + 'int x;\n'
+        self.assertEqual(len(first + pad + last), bind.HINT_WINDOW)
+        want = {'?first@@YAXXZ': '0x10', '?second@@YAXXZ': '0x20'}
+        self.assertEqual(pr_bot.ci_hash_hints(text, [0x10, 0x20]), want)
+        self.assertEqual(pr_bot.ci_hash_hints('\ufeff' + text, [0x10, 0x20]), want)
+        self.assertEqual(bind.hint_window('\ufeff' + text), bind.hint_window(text))
+
     def test_recorded_symbol_hints_pick_the_overload_by_record(self):
         task = {'export': {'unit_already_records': [
             {'rva': '0x1900a0', 'symbol': '?F@A@@QEAAXXZ'}, {'rva': '0x405a50', 'symbol': '?F@A@@QEBAXXZ'},

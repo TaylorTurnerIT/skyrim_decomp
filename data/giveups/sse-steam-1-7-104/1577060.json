@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1577060",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Reordered coordinate subtractions and bound checks",
+        "Tested separate scalar locals vs member access"
+      ],
+      "still_differs": "Exact 141-byte size reached, but two scalar floating-point registers are swapped between x and y.",
+      "suspected_cause": "Expression evaluation order or vector helper inlining assigns the opposite scalar float registers.",
+      "best_similarity": 48.23,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

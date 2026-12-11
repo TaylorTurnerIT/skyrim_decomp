@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1575af0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reconstructed geometry-list cleanup, array clears, culling-process deletion, and base teardown",
+        "varied cleanup helper inlining and local pointer caching"
+      ],
+      "still_differs": "compiler preserves eight callee-saved registers instead of seven and chooses a different zero-register across the third array clear",
+      "suspected_cause": "compiler register pressure estimation and callee-saved register selection",
+      "best_similarity": 62.75,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

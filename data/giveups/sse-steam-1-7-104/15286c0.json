@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15286c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "three NiPointer assignments to null after the base call"
+      ],
+      "still_differs": "the candidate is 155 bytes like the target and every instruction matches in order, but the image keeps this in RDI and the -1 release count in EBX, while the candidate swaps those two registers",
+      "suspected_cause": "a register-allocation tie for the two callee-saved registers live across the virtual release calls; the released offsets, counts and order match",
+      "best_similarity": 44.5,
+      "similarity_basis": "aligned matching bytes 69 of 155",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

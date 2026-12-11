@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x101e4e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reconstructed camera state matrix multiplies, jitter translation setup, and vectorcall helpers",
+        "tested local variable scopes and matrix temporary ordering"
+      ],
+      "still_differs": "two callee-saved general registers and two floating-point temporaries in the jitter matrix setup are swapped",
+      "suspected_cause": "compiler register allocation tie-breaking across vectorcall matrix operations",
+      "best_similarity": 72.28,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

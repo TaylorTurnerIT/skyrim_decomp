@@ -3,6 +3,7 @@
 // Cookbook: 0x2c9900 16
 // SPDX-License-Identifier: CC0-1.0
 // 0x2c9900 TESObjectCELL2c9900::DecQueuedDistantRefCount
+// CI hash: 0x2c9900 ?DecQueuedDistantRefCount@TESObjectCELL2c9900@@QEAAXPEBURef2c9900@@@Z
 // Adapted bodies: none
 #include "TESObjectCELL2c9900.h"
 

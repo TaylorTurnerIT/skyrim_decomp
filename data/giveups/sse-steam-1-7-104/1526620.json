@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1526620",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one component-size local reused before both binary_write calls",
+        "one scope with its own component-size local per call",
+        "two distinct component-size locals"
+      ],
+      "still_differs": "the candidate is 142 bytes like the target, but before the second call the two dead stores swap places: the image writes the component size first and the component count second, the candidate writes them the other way round",
+      "suspected_cause": "scheduling of two dead stack stores in the inlined binary_write argument setup; the calls, the stream loads and the position adds match",
+      "best_similarity": 88.7,
+      "similarity_basis": "aligned matching bytes 126 of 142",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

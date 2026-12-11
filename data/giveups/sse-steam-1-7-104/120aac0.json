@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x120aac0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "inspected call context and surrounding class symbols before drafting"
+      ],
+      "still_differs": "true owning class is a navmesh raycast type rather than BSLight, so it falls outside Workstream A",
+      "suspected_cause": "community PDB symbol misattribution",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

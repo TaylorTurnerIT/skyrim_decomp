@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xa59620",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "explicit template instantiation of NativeFunction1 for TESObjectREFR taking BGSLocationRefType pointer",
+        "varied helper inlining and local variable ordering in the argument unpacker"
+      ],
+      "still_differs": "two scratch registers are swapped inside the inlined object-unpacking path",
+      "suspected_cause": "compiler register allocator tie-breaking in the inlined unpacker",
+      "best_similarity": 83.37,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

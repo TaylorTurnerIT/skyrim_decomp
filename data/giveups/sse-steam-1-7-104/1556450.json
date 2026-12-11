@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1556450",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "four separate float stores plus a NiColorA assignment",
+        "memcpy of the falloff block and of the base colour",
+        "zero initialiser on the two-byte padding member"
+      ],
+      "still_differs": "the candidate is 168 bytes like the target; memcpy brought it to 161 matching bytes, and the only residue is the two-byte zero store before the flag-hash call, which the image writes as an immediate and the candidate writes through a zeroed register, shifting the rest by two bytes",
+      "suspected_cause": "the zero store for the record padding and the register it borrows; the field offsets, the two hash calls, the clamp bytes and the final record hash match",
+      "best_similarity": 95.8,
+      "similarity_basis": "aligned matching bytes 161 of 168",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

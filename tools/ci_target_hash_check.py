@@ -85,7 +85,7 @@ def comment_only_change(root, base, name, blob):
     before = old.stdout.decode('utf-8-sig', 'replace')
     after = blob.decode('utf-8-sig')
     # Request and recipe comments control the compile even when the source code is unchanged.
-    if REQUEST.findall(before[:8192]) != REQUEST.findall(after[:8192]):
+    if REQUEST.findall(bind.hint_window(before)) != REQUEST.findall(bind.hint_window(after)):
         return False
     if name.endswith('.cpp') and unit_recipe(before) != unit_recipe(after):
         return False
@@ -430,7 +430,7 @@ def requests(tree, changed, known, work=None):
         unit_text = (tree / unit).read_text(encoding='utf-8-sig')
         recipe = unit_recipe(unit_text)
         entries = {r['rva']: dict(r, recipe=recipe) for r in known.get(unit, [])}
-        for rva, symbol in REQUEST.findall(unit_text[:8192]):
+        for rva, symbol in REQUEST.findall(bind.hint_window(unit_text)):
             value = int(rva, 16)
             entries.setdefault(value, dict(rva=value, symbol=symbol, recipe=recipe, claim=symbol))
         header = (tree / unit).with_suffix('.h')

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xec1870",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "switch cases with signed less-than tests",
+        "changed to <= 0 tests",
+        "named local limit inside mode 2"
+      ],
+      "still_differs": "best candidate is 101 bytes against 104; mode 2 keeps the limit in a different register and the branch layout is shorter",
+      "suspected_cause": "register allocation in the mode-2 block of the switch; the control flow and constants otherwise match",
+      "best_similarity": 72.1,
+      "similarity_basis": "aligned matching bytes 75 of 104",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

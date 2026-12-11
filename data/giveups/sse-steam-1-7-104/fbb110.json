@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfbb110",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "ternary with the derived value first",
+        "if/else with the clamp branch first",
+        "named stream local instead of the dereferenced member",
+        "named result local written to the member after the branch",
+        "explicit return after the branch"
+      ],
+      "still_differs": "the candidate is 130 bytes like the target, and the named stream local fixed the pointer register; the only residue is the last store and the saved-register restore, which the image orders store first and the candidate restore first",
+      "suspected_cause": "epilogue scheduling of the final member store against the saved-register reload; the base call, the four-byte stream read, the comparison and the divide all match",
+      "best_similarity": 94.6,
+      "similarity_basis": "aligned matching bytes 123 of 130",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

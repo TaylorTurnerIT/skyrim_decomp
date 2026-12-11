@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xef1e50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reconstructed header serialization, vertex/index stream writes, and remap-array output",
+        "varied stream-pointer temporary caching and triangle index count scaling"
+      ],
+      "still_differs": "stream-pointer copy is scheduled earlier, collapsing the triangle-index byte-count calculation by one byte",
+      "suspected_cause": "compiler scheduling and addressing-mode encoding selection",
+      "best_similarity": 98.72,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe44550",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Reconstructed array-erase shift loop with exact 193-byte size",
+        "Varied loop index type and element pointer arithmetic"
+      ],
+      "still_differs": "Exact 193-byte size and structure match, with a callee-saved register swap in the shrink-wrapped branch (note CrashLogger names this Renderer::Lock).",
+      "suspected_cause": "Index vs pointer-iteration spelling changes callee-saved register assignment in the shrink-wrapped region.",
+      "best_similarity": 81.35,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

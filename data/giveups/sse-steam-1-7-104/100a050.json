@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x100a050",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reconstructed render-target and depth-stencil state updates under fast floating-point recipe",
+        "tested comparison operand ordering and temporary extraction for the depth-range check"
+      ],
+      "still_differs": "two floating-point scratch registers are swapped in the depth-range comparison, and flipping operands folds a memory load",
+      "suspected_cause": "compiler register allocation and memory-operand folding preference under fast floating-point optimization",
+      "best_similarity": 93.15,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

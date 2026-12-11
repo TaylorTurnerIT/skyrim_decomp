@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x116f480",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Matched release sequence with explicit local copy vs direct member access",
+        "Tested inline helper vs direct member teardown"
+      ],
+      "still_differs": "Body logic matches (90/99 aligned), but prologue/epilogue saves one extra callee-saved register (108 vs 99 bytes).",
+      "suspected_cause": "Caching or reloading the member string through a slightly different helper/const reference avoids the extra callee-saved register.",
+      "best_similarity": 90.91,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

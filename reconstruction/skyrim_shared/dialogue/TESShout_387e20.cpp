@@ -2,6 +2,7 @@
 // Code origin: original; handwritten from pinned-image observations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x387e20 TESShout::Function387e20
+// CI hash: 0x387e20 ?Function387e20@TESShout@@QEBAIXZ
 // Adapted bodies: none.
 // Cookbook: 44
 #include "TESShout_387e20.h"

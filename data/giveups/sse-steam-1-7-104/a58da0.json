@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xa58da0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "explicit template instantiation of NativeFunction1 for TESObjectREFR taking TESFaction pointer",
+        "tested alternate unpack helper layouts and control flow"
+      ],
+      "still_differs": "virtual dispatch slot setup is hoisted before a preceding call inside the inlined object unpacker",
+      "suspected_cause": "compiler instruction scheduling across the inlined unpacker",
+      "best_similarity": 72.75,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

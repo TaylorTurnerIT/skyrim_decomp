@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x101e7f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reconstructed view-data copy loops, scalar position-adjustment stores, viewport update, and camera commit tail call",
+        "tested aggregate matrix copy, memcpy, loop copy, and explicit four-row matrix copy helpers"
+      ],
+      "still_differs": "the straight-line block of 27 vector-width copies updating camera matrices and basis vectors uses a different load/store interleaving and register parity",
+      "suspected_cause": "compiler list-scheduler tie-breaking across independent vector-width memory copies",
+      "best_similarity": 71.18,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

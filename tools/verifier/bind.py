@@ -1072,12 +1072,29 @@ def crt_defaults(repo, build_id):
 
 
 CI_HASH_LINE = re.compile(r'^// CI hash: (0x[0-9a-fA-F]+)[ \t]+(\S+)[ \t]*$', re.M)
+HINT_WINDOW = 8192
+
+
+def hint_window(text):
+    """The part of a unit that `// CI hash:` lines are read from: its first 8192 characters after dropping a
+    leading byte-order mark and turning CRLF and CR into LF, whole lines only.
+
+    A line cut by the limit is dropped, not read as a shorter one: its cut symbol named nothing in the object,
+    so it was ignored and blocked the binding of every function in the unit (PR 2120).
+    """
+    # Path.read_text turns CRLF into LF and a git blob does not; count the same characters either way.
+    # A leading byte-order mark is not part of the text: utf-8-sig drops it and a plain read keeps it.
+    text = text.removeprefix('\ufeff').replace('\r\n', '\n').replace('\r', '\n')
+    if len(text) <= HINT_WINDOW:
+        return text
+    head = text[:HINT_WINDOW]
+    return head if head.endswith('\n') else head[:head.rfind('\n') + 1]
 
 
 def unit_hints(repo, task):
     """{decorated symbol: rva} from the unit's `// CI hash:` lines for its compared RVAs.
 
-    The same lines the CI hash job and the PR bot read (first 8192 bytes), so one statement in the
+    The same lines the CI hash job reads (`hint_window`: first 8192 characters, whole lines), so one statement in the
     source names a definition on every host; a private bind-hints.json entry overrides it.
     """
     unit = task.get('compiled')
@@ -1085,7 +1102,7 @@ def unit_hints(repo, task):
     if not path or not path.is_file():
         return {}
     rvas = {parse_rva(f['rva']) for f in task['functions']}
-    text = path.read_text(encoding='utf-8-sig', errors='replace')[:8192]
+    text = hint_window(path.read_text(encoding='utf-8-sig', errors='replace'))
     return {sym: int(rva, 16) for rva, sym in CI_HASH_LINE.findall(text) if int(rva, 16) in rvas}
 
 

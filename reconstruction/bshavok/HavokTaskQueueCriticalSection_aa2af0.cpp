@@ -3,6 +3,7 @@
 // HavokTaskQueueCriticalSection, g_havokTaskQueue, g_havokTaskQueueTlsIndex: GUESS(low); local lock stand-ins.
 // EnterHavokTaskQueueCriticalSection_1409C6B70: CRASHLOGGER_PDB(59818@2026.10.24)
 // 0xaa2af0 HavokTaskQueueCriticalSection::EnterHavokTaskQueueCriticalSection_1409C6B70
+// CI hash: 0xaa2af0 ?EnterHavokTaskQueueCriticalSection_1409C6B70@HavokTaskQueueCriticalSection@@SAXXZ
 #include "HavokTaskQueueCriticalSection_aa2af0.h"
 void HavokTaskQueueCriticalSection::EnterHavokTaskQueueCriticalSection_1409C6B70()
 {

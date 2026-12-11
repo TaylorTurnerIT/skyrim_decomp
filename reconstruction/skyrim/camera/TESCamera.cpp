@@ -8,6 +8,7 @@
 // 0x558dd0 TESCamera::SetCameraRoot
 // 0x558e70 TESCamera::Update
 // 0x9969f0 TESCamera::Function9969f0
+// CI hash: 0x9969f0 ?Function9969f0@TESCamera@@QEAAXM@Z
 #include "TESCamera.h"
 
 #include <intrin.h>

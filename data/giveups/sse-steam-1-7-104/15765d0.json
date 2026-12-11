@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15765d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reconstructed memory-context guard, thread-local static init, validity checks, and list insertion helpers",
+        "tested allocator helper inlining and local pointer lifetime"
+      ],
+      "still_differs": "an extra exception-handling home-slot store for the newly allocated list node and a zero-init register choice differ",
+      "suspected_cause": "compiler EH home-slot tracking around placement-new allocation",
+      "best_similarity": 88.07,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

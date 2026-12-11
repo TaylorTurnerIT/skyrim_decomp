@@ -105,6 +105,29 @@ class CommentOnlyTests(unittest.TestCase):
         changed = self.prepare(reconstruction__misc__Widget_cpp=SOURCE.replace('#include', request + '#include', 1))
         self.assertEqual(changed, [CPP])
 
+    def test_hash_request_change_near_the_window_in_a_crlf_unit_still_asks(self):
+        # The request sits inside the 8192-character window once CRLF is counted as one newline, as the
+        # binder reads the file, but past it when the git blob is read with CR characters kept.
+        sys.path.insert(0, str(Path(ci.__file__).resolve().parent / 'verifier'))
+        import bind
+        lines = ('// ' + 'p' * 16 + '\n') * ((bind.HINT_WINDOW - len(SOURCE) - 200) // 20)
+        old = '// CI hash: 0x10 ?Value@Widget@@QEAAHXZ\n'
+        new = '// CI hash: 0x10 ?Other@Widget@@QEAAHXZ\n'
+        base_text = SOURCE.replace('#include', lines + old + '#include', 1)
+        self.assertLess(len(base_text.split('#include')[0]), bind.HINT_WINDOW)
+        self.assertGreater(len(base_text.replace('\n', '\r\n').split('#include')[0]), bind.HINT_WINDOW)
+        (self.root / CPP).write_text(base_text, newline='\r\n')
+        run(self.root, 'add', '.')
+        run(self.root, 'commit', '-q', '-m', 'crlf base')
+        self.base = run(self.root, 'rev-parse', 'HEAD')
+        (self.root / CPP).write_text(base_text.replace(old, new), newline='\r\n')
+        run(self.root, 'add', '.')
+        run(self.root, 'commit', '-q', '-m', 'head')
+        head = run(self.root, 'rev-parse', 'HEAD')
+        run(self.root, 'checkout', '-q', self.base)
+        changed = ci.prepare(self.root, self.base, head, Path(self.tmp.name) / 'work-crlf')[1]
+        self.assertEqual(changed, [CPP])
+
     def test_a_recipe_only_change_still_asks(self):
         recipe = f'// Recipe: {RECIPE}\n'
         changed = self.prepare(reconstruction__misc__Widget_cpp=SOURCE.replace('#include', recipe + '#include', 1))

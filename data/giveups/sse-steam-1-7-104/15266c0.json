@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15266c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one component-size local reused before both binary_read calls",
+        "one scope with its own component-size local per call"
+      ],
+      "still_differs": "the candidate is 142 bytes like the target, but before the second call the component-size and component-count stores are in the opposite order",
+      "suspected_cause": "the same dead-store scheduling difference as the SaveBinary sibling at 0x1526620; the reads, stream loads and position adds match",
+      "best_similarity": 88.7,
+      "similarity_basis": "aligned matching bytes 126 of 142",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

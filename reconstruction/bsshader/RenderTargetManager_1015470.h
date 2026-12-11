@@ -1,14 +1,13 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original, from the pinned image listing.
-// BSGraphics, Renderer, UpdateDepthStencilRenderTarget: CRASHLOGGER_PDB(59818@2026.10.24)
-// RenderTargetManager, DepthStencilTargetProperties, RendererTarget, CreateDepthStencilRenderTarget, g_rendererTarget, g_depthStencilTargetInfo, depthStencilProperties: GUESS(low)
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing and community headers.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSGraphics, RenderTargetManager, DepthStencilTargetProperties, depthStencilTargetData, width, height, arraySize: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// UpdateDepthStencilRenderTarget: CRASHLOGGER_PDB(59818@2026.10.24)
+// RendererTarget, CreateDepthStencilRenderTarget, g_rendererTarget, g_depthStencilTargetInfo, flags, unknown00: GUESS(low)
 #pragma once
+
 #include <cstddef>
 #include <cstdint>
-
-class RenderTargetManager
-{
-};
 
 namespace BSGraphics
 {
@@ -27,15 +26,15 @@ namespace BSGraphics
     };
 
     extern RendererTarget g_rendererTarget;
-    extern const char g_depthStencilTargetInfo[];
+    extern const char     g_depthStencilTargetInfo[];
 
-    class Renderer
+    class RenderTargetManager
     {
     public:
         void UpdateDepthStencilRenderTarget(std::int32_t a_index, const DepthStencilTargetProperties& a_properties);
 
-        std::uint64_t unk00[0xCB0 / sizeof(std::uint64_t)];
-        DepthStencilTargetProperties depthStencilProperties[1];
+        std::uint8_t                 unknown00[0xCB0];            // 000
+        DepthStencilTargetProperties depthStencilTargetData[12];  // CB0
     };
-    static_assert(offsetof(Renderer, depthStencilProperties) == 0xCB0, "depthStencilProperties offset");
+    static_assert(offsetof(RenderTargetManager, depthStencilTargetData) == 0xCB0, "depthStencilTargetData offset");
 }

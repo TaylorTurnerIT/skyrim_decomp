@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x295b60",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "mask test on the inherited formFlags word",
+        "shift-and-test expression",
+        "one-bit field in a local bitfield copy of the flags",
+        "volatile flags load",
+        "switch to the fp:fast recipe so the float branch drops the NaN parity check"
+      ],
+      "still_differs": "the candidate is 63 bytes against 67 with fp:fast; the two float branches now match, but the image reads the initialized bit as a load, shift and low-byte test while this toolset folds the same test to a byte test against 0x8, four bytes shorter",
+      "suspected_cause": "instruction selection for the record-flag read, not layout or control flow; the float defaults, constant addend and tail call match",
+      "best_similarity": 88.1,
+      "similarity_basis": "aligned matching bytes 59 of 67",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

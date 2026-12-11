@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1577170",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Matched full linked-list removal and refcount cleanup with exact 282-byte body",
+        "Tested destructor and guard scopes to adjust FuncInfo.max_state"
+      ],
+      "still_differs": "All 282 code bytes match; only FuncInfo.max_state differs due to empty EH states in the target table.",
+      "suspected_cause": "An inlined RAII or smart-pointer temporary whose destructor was eliminated left empty states in the target EH metadata.",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1575930",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reconstructed member initialization list, allocator call, linked-list node setup, and array initialization",
+        "tested inline helper structure and smart-pointer default construction"
+      ],
+      "still_differs": "an extra exception-handling home-slot spill appears around the initial list-node allocation",
+      "suspected_cause": "compiler exception-handling stack-slot coalescing for trivial smart-pointer subobjects",
+      "best_similarity": 91.01,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

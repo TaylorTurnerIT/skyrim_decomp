@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14e8480",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "local value plus std::max/std::min clamp",
+        "const value plus ternary clamp",
+        "branch clamp with local value",
+        "inline expression at the call site"
+      ],
+      "still_differs": "best candidate is 103 bytes against 101; the first value copy and clamp keep one extra XMM register alive",
+      "suspected_cause": "register allocation around the local value and clamp; no source spelling found under the pinned recipe",
+      "best_similarity": 37.6,
+      "similarity_basis": "aligned matching bytes 38 of 101",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

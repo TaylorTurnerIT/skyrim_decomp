@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xef9cc0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reconstructed stream loading, NBT normal scaling, bound/color/texture loading, and all four inlined buffer allocators under fast floating-point recipe",
+        "varied branch inversion, stream-read helper signatures, and size-multiplication types across the vertex-data branch"
+      ],
+      "still_differs": "inside the vertex-data conditional branch, the allocated buffer pointer and reloaded vertex count swap register assignments",
+      "suspected_cause": "compiler partial-redundancy hoisting and register-allocator preference in the vertex-load diamond",
+      "best_similarity": 96.77,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

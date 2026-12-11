@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1577480",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "reconstructed range check, portal visibility lookups, traversal loop, and geometry attachment",
+        "separated visibility lookup helper overloads to preserve distinct call sites"
+      ],
+      "still_differs": "compiler tail-merges the null-check branch after the first visibility lookup, shifting shrink-wrapped save offsets",
+      "suspected_cause": "compiler tail-merging pass combining identical null-check blocks",
+      "best_similarity": 92.99,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

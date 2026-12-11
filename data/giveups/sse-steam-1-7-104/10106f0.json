@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10106f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Passed local query data by address to GetData loop",
+        "Varied local variable width and loop exit condition"
+      ],
+      "still_differs": "Exact 174-byte size and control flow match, but stack frame size and unwind info differ because the 8-byte output local is not placed in the home slot.",
+      "suspected_cause": "Parameter or local type layout prevents MSVC home-space allocation for the output buffer.",
+      "best_similarity": 70.69,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

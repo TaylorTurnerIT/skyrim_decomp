@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xa58610",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "explicit template instantiation of NativeFunction1 for TESObjectREFR returning uint32 from TESForm pointer",
+        "verified return-value packing helper signatures and calling convention"
+      ],
+      "still_differs": "destination register choice for zero-extending the return value differs inside the inlined packing helper",
+      "suspected_cause": "compiler register allocator preference across the inlined return packer",
+      "best_similarity": 91.26,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

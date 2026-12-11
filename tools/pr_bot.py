@@ -354,6 +354,12 @@ def ci_hash_hints(text, rvas):
     shared base header cannot express) never binds by name, so the header's own request line is the
     only statement of which symbol is the function.
     """
+    # The same window the binder and the CI hash job read (bind.hint_window), so all three see the same hints.
+    verifier = str(Path(__file__).resolve().parent / 'verifier')
+    if verifier not in sys.path:
+        sys.path.insert(0, verifier)
+    import bind
+    text = bind.hint_window(text)
     return {sym: rva.lower() for rva, sym in CI_HASH_LINE.findall(text) if int(rva, 16) in set(rvas)}
 
 

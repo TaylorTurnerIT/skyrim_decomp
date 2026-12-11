@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15776b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reconstructed recursive child traversal, bound center offset addition, and tail-call dispatch",
+        "tested component-wise and operator-based 3D vector addition forms"
+      ],
+      "still_differs": "floating-point temporary register assignment and store order in the 3-component vector addition shift shrink-wrapped saves",
+      "suspected_cause": "compiler scheduling of independent 3-component floating-point additions",
+      "best_similarity": 89.31,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
